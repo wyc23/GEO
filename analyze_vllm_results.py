@@ -29,7 +29,17 @@ def parse_args():
     parser.add_argument("--method", default="baseline")
     parser.add_argument("--show-answer", action="store_true")
     parser.add_argument("--show-prompt", action="store_true")
-    parser.add_argument("--max-source-chars", type=int, default=5000)
+    parser.add_argument(
+        "--max-source-chars",
+        type=int,
+        default=5000,
+        help="Historical per-source limit used to reconstruct the committed B2B/B2C prompts.",
+    )
+    parser.add_argument(
+        "--no-source-truncation",
+        action="store_true",
+        help="Reconstruct prompts produced by the current no-truncation runner.",
+    )
     return parser.parse_args()
 
 
@@ -107,7 +117,9 @@ def reconstruct_prompt(row, block, dataset_rows, max_source_chars):
     ]
     if block.get("method") != "baseline":
         sources[row["sugg_idx"]] = block["optimized_summary"]
-    return oneq.build_answer_prompt(row["query"], sources, max_source_chars)
+    if max_source_chars is not None:
+        sources = [source[:max_source_chars] for source in sources]
+    return oneq.build_answer_prompt(row["query"], sources)
 
 
 def inspect_row(row, block, dataset_rows, args):
@@ -126,7 +138,8 @@ def inspect_row(row, block, dataset_rows, args):
     }, ensure_ascii=False, indent=2))
     if args.show_prompt:
         print("\n===== RECONSTRUCTED PROMPT =====\n")
-        print(reconstruct_prompt(row, block, dataset_rows, args.max_source_chars))
+        limit = None if args.no_source_truncation else args.max_source_chars
+        print(reconstruct_prompt(row, block, dataset_rows, limit))
     if args.show_answer:
         print("\n===== ANSWER =====\n")
         print(block.get("answer", ""))

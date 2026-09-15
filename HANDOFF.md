@@ -1,80 +1,93 @@
 # GEO 当前交接说明
 
-当前稳定主线是在自有 B2B 数据集上，通过自部署 vLLM 的 `qwen3.6-27b` 运行 GEO。
-旧 Ollama、DeepSeek、SJTU 和单 query 诊断代码已不再作为当前实验入口。
+更新时间：2026-09-15（Asia/Shanghai）
 
-## 当前正式实验
+当前仓库有三条需要区分的实验线：
 
-- 输入：`geo_bench_like_b2b.jsonl`
-- Vendor 判定：`cleaned_text_only_results.jsonl`
-- 入口：`run_vllm_dataset_diagnostics.py`
-- 共享生成和评分逻辑：`run_vllm_onequery_full_diagnostics.py`
-- 完整结果：`vllm_qwen36_b2b_vendor_simple_diagnostics.jsonl`
-- 汇总：`vllm_qwen36_b2b_vendor_simple_summary.md`
-- 结果说明：`EXPERIMENT_RESULTS_GUIDE.md`
-- 检查工具：`analyze_vllm_results.py`
+1. 原始 GEO prompts + `qwen3.8-27b-unsensored` optimizer + `qwen3.6-27b`
+   answer model 的 split-model 复现实验。
+2. `refined_prompt.md` + `qwen3.6-27b` 的官方前 50 条实验。
+3. 从 Quotations 方法发展出的 grounded evidence prompt 演化（v1-v23）。
 
-## 当前结果
+总报告见 [`CURRENT_GEO_EXPERIMENT_REPORT.md`](CURRENT_GEO_EXPERIMENT_REPORT.md)，
+完整结果归档见 [`artifacts/results/README.md`](artifacts/results/README.md)。
 
-- 数据集共 160 条 query。
-- 100 条满足 vendor-owned target 和 source 非空要求并完成实验。
-- 60 条跳过。
-- 每条有效 query 生成 1 个 baseline 和 10 个 improve answer。
-- 本轮只运行非主观 citation evaluation：
-  `simple_wordpos`、`simple_word`、`simple_pos`。
-- 三项指标上平均提升最高的方法均为 `stats_optimization_gpt`。
+## 1. 原始 Prompt Split-Model 实验
 
-结果解释时必须注意：
+实验配置：
 
-1. `identity` 也重新生成 answer，且 answer temperature 为 0.5，因此非零 improvement
-   包含模型采样波动。
-2. 47 个 method answer 存在引用格式错误，三个 metric 会对同一个 answer分别报错。
-3. 主要错误是模型输出 `[Source 1]`，而当前解析器只接受 `[1]`。
-4. 汇总均值只包含该方法、该指标计算成功的样本，比较方法时应同时查看 `N`。
+- improve：HT-3:8001 的 `qwen3.8-27b-unsensored`，temperature 0；
+- answer：HT-3:8000 的 `qwen3.6-27b`，temperature 0.5；
+- prompts：公开 GEO commit `c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888` 的原始模板；
+- 每个唯一 condition 生成 5 个 answers；
+- evaluation：`simple_wordpos`、`simple_word`、`simple_pos`，不运行主观 G-Eval。
 
-详细字段、重跑命令、prompt 重建方法和文件哈希见
-`EXPERIMENT_RESULTS_GUIDE.md`。
+当前完成度：
 
-## B2C Vendor Filter
+| 数据集 | 结果 | 状态 |
+|---|---:|---|
+| 官方 GEO test | 1000/1000 | 完整，1000 ok |
+| B2B vendor | 105/105 | 完整，105 ok |
+| B2C vendor | 120/123 | 部分，未运行 dataset line 32、47、48 |
 
-B2C 的 source 级 vendor-information 分类已经完成：
+关键入口：
 
-- 输入：`geo_bench_like_b2c.jsonl`，160 条 query、1600 个 source。
-- 分类模型：HT vLLM 上的 `qwen3.6-27b`，temperature 0、thinking 关闭。
-- 分类结果：`cleaned_text_only_results_b2c.jsonl`。
-- 汇总：`b2c_vendor_filter_summary.md` 和 `b2c_vendor_filter_summary.json`。
-- 442 个 source 判为 vendor-linked，1158 个判为 false。
-- 122 条 query 满足至少一个 vendor-linked source 且所有 source 非空。
-- 37 条因为没有 vendor-linked source 跳过，1 条因为存在空 source 跳过。
-- 1600 条分类无错误、无缺失、无重复，全部一次请求成功。
+- `run_original_prompt_experiment.sh`：统一启动入口；
+- `run_geo_split_model_parallel.py`：并发 runner、重试、缓存和评分；
+- `official_geo_prompt_profiles.py`：固定公开 prompts 与模型 profile；
+- `analyze_original_prompt_campaign.py`：汇总和 bootstrap；
+- `validate_geo_experiment.py`：独立结果验证。
 
-这里的 `is_vendor_owned_product` 沿用 B2B prompt 的历史字段名，实际含义是正文中存在
-明确的 product-vendor/brand 关联；第三方页面也可能为 true，并非严格的网页所有权判定。
-此外 B2B 标签由 `gpt-oss` 生成，B2C 标签由 Qwen 生成，因此两组 vendor 比例不应直接
-解释为 segment 本身的差异。
+官方 1000 条结果中，Statistics 为 `+14.2%`、Quotations 为 `+11.2%`、Fluency
+为 `+6.3%`，均低于论文同名方法；Unique Words 为 `-8.6%`。专项审计确认 source
+替换和 metric 主流程工作正常，主要异常来自 optimizer 在 `656/1000` 条输出中加入了
+`Revised Source` 或策略解释等元文本。详见
+[`UNIQUE_WORDS_REVERSAL_ANALYSIS.md`](UNIQUE_WORDS_REVERSAL_ANALYSIS.md)。
 
-## 下一步建议
+## 2. Refined Prompt 实验
 
-下一轮正式实验应先确定两个实验设计问题：
+[`refined_prompt.md`](refined_prompt.md) 为九种方法提供 query-aware、source-grounded
+约束，optimizer 和 answer model 都使用 `qwen3.6-27b`。官方固定前 50 条已完成，0 query
+error：Fluency `+13.3%`，Authoritative `+13.2%`，Quotations `+6.2%`。Quotations
+仍有 `33/50` no-op，说明事实约束消除了拒绝和大部分虚构，但未解决“安全地不修改”的问题。
 
-1. 是否将 answer temperature 设为 0，或者每个条件生成多次后取均值，以降低
-   baseline/identity 的随机波动。
-2. 是否把 `[Source N]` 规范化为 `[N]`。若规范化，应在新结果中明确标记，不能静默
-   修改本轮已提交的原始结果。
-3. 使用 `cleaned_text_only_results_b2c.jsonl` 作为 `--vendor-results`，对 122 条 eligible
-   B2C query 运行与 B2B 相同的 improve 和 simple evaluation。
+结果归档为
+`artifacts/results/official_geo_refined_qwen36_first50_diagnostics.jsonl.zst`，报告见
+[`OFFICIAL_GEO_REFINED_QWEN36_FIRST50_REPORT.md`](OFFICIAL_GEO_REFINED_QWEN36_FIRST50_REPORT.md)。
 
-## B2C GEO Evaluation Snapshot
+## 3. Grounded Prompt 演化
 
-当前已提交的 B2C GEO 结果是一个明确标记的阶段性快照：
+当前冻结版本是 [`evolved_prompt_v23.md`](evolved_prompt_v23.md)。它不再要求生成
+人工引语，而是识别 query-answerable evidence，并在不添加新事实的前提下重排 target
+source。v1-v23 的设计、筛选、失败案例和验证均保留在 `PROMPT_EVOLUTION_LOG.md` 及对应
+`EVOLVED_PROMPT_*.md` 报告中。
 
-- 结果：`vllm_qwen36_b2c_vendor_simple_diagnostics.jsonl`。
-- 汇总：`vllm_qwen36_b2c_vendor_simple_summary.md`。
-- 已完成 121 条有效 query，另有 38 条按筛选规则跳过。
-- Dataset line 2 尚未包含在快照中；HT vLLM 当时健康检查正常，但推理接口持续排队并在
-  600 秒后超时。
-- 当前 JSONL 共 159 条，全部为 `ok` 或 `skipped`，不含 error/空 answer。
-- 现阶段综合最好的是 `stats_optimization_gpt`，其次是 `fluent_gpt`。
+v23 在 100 条已审计开发样本上达到 98.4% precision、90.0% recall、94.0% F1；fresh
+50 条仍有两个确定性约束失败且人工审计未完成。目前还没有 v23 的正式 answer/evaluation
+campaign，因此不能把筛选指标解释为最终 GEO exposure 提升。
 
-恢复时运行 `./supervise_vllm_b2c_vendor_simple.sh`。它会保留这 159 条，只补跑 line 2；
-成功后应重新验证 160 个唯一 line、122 个 `ok`、38 个 `skipped`，再提交最终版本。
+## 4. 历史 B2B/B2C vLLM 实验
+
+较早的单模型实验仍保留用于回归和结果格式参考：
+
+- `vllm_qwen36_b2b_vendor_simple_diagnostics.jsonl`；
+- `vllm_qwen36_b2c_vendor_simple_diagnostics.jsonl`；
+- `EXPERIMENT_RESULTS_GUIDE.md`；
+- `analyze_vllm_results.py`。
+
+B2C 快照现在是 160 个唯一 dataset line、122 个 ok、38 个 skipped，不再缺 line 2。
+当前 runner 已去掉历史上的 source `[:5000]` 字符截断；旧结果的配置和解释以各自报告为准。
+
+## 5. 结果与版本控制
+
+未压缩 JSONL 通常很大，默认通过 `.gitignore` 留在本地。六组用于复核主报告的完整结果
+以 `.jsonl.zst` 形式提交到 `artifacts/results/`；运行 `./restore_archived_results.sh`
+可以恢复到仓库根目录并自动校验 SHA-256。中间 prompt 筛选 JSONL 没有删除，只是不纳入
+Git 历史；相应代码和 Markdown 报告均已保留。
+
+## 6. 后续工作
+
+1. 如需补齐原始 B2C campaign，只重跑 line 32、47、48，并重新生成总报告和 checksum。
+2. 对 v23 fresh 50 做人工审计，修复两个确定性约束失败后冻结新版本。
+3. 只有通过 held-out 审计后，再运行 v23 answer/evaluation campaign，并与原始
+   Quotations 进行相同 query、相同 answer model 的配对比较。

@@ -1,0 +1,714 @@
+#!/usr/bin/env python3
+"""Screen v18 grouped query contracts and compact exact-evidence selections."""
+
+import argparse
+import json
+import re
+import threading
+import traceback
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+from run_evolved_prompt_v8_experiment import (
+    fenced_text_after_heading,
+    load_dataset,
+    load_jsonl,
+    sha256_text,
+)
+from run_official_geo_qwen_reproduction import request_chat, sha256_file
+from screen_evolved_prompt_v11_ids import (
+    build_units,
+    numeric_tokens,
+    render_units,
+    write_jsonl,
+)
+
+
+MISMATCH_TYPES = {
+    "topic_only",
+    "subject",
+    "relation",
+    "population_scope",
+    "medium",
+    "time_scope",
+    "location",
+    "comparison",
+    "negation",
+    "requested_count",
+    "requested_evidence",
+    "incomplete_part",
+    "unsupported_inference",
+    "omitted_contradiction",
+    "evidence_direction",
+    "other",
+}
+REQUEST_START = re.compile(
+    r"^\s*(?:discuss|comment|explain|describe|assess|evaluate|compare|propose|"
+    r"invent|identify|define|why|how|what|when|where|who|which|does|do|did|"
+    r"is|are|was|were|can|could|should|would|will|has|have|had)\b",
+    re.IGNORECASE,
+)
+REQUEST_END = re.compile(r"\b(?:discuss|comment)\.?\s*$", re.IGNORECASE)
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", default="official_geo_bench_test.jsonl")
+    parser.add_argument("--prompt-file", default="evolved_prompt_v18.md")
+    parser.add_argument("--start-line", type=int, default=251)
+    parser.add_argument("--count", type=int, default=50)
+    parser.add_argument("--base-url", default="http://127.0.0.1:18000/v1")
+    parser.add_argument("--model", default="qwen3.6-27b")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--contract-max-tokens", type=int, default=1024)
+    parser.add_argument("--selector-max-tokens", type=int, default=1536)
+    parser.add_argument("--compactor-max-tokens", type=int, default=1536)
+    parser.add_argument("--auditor-max-tokens", type=int, default=1024)
+    parser.add_argument("--adaptive-max-tokens", type=int, default=4096)
+    parser.add_argument("--max-unit-chars", type=int, default=500)
+    parser.add_argument("--max-ids", type=int, default=6)
+    parser.add_argument("--max-bundle-chars", type=int, default=2400)
+    parser.add_argument("--retries", type=int, default=5)
+    parser.add_argument("--timeout", type=int, default=1200)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--output-jsonl",
+        default="evolved_v18_grouped_official_dev50_screen.jsonl",
+    )
+    parser.add_argument(
+        "--output-md",
+        default="EVOLVED_PROMPT_V18_GROUPED_OFFICIAL_DEV50_SCREEN.md",
+    )
+    return parser.parse_args()
+
+
+def load_prompt(path):
+    markdown = Path(path).read_text(encoding="utf-8")
+    headings = {
+        "contract_system": "## Query Contract System Prompt",
+        "contract_user": "## Query Contract User Prompt",
+        "selector_system": "## Evidence Selector System Prompt",
+        "selector_user": "## Evidence Selector User Prompt",
+        "compactor_system": "## Selection Compactor System Prompt",
+        "compactor_user": "## Selection Compactor User Prompt",
+        "coverage_system": "## Coverage Auditor System Prompt",
+        "direction_system": "## Scope And Direction Auditor System Prompt",
+        "auditor_user": "## Auditor User Prompt",
+    }
+    profile = {
+        key: fenced_text_after_heading(markdown, heading)
+        for key, heading in headings.items()
+    }
+    required = {
+        "contract_user": ("{request_signal}", "{query}"),
+        "selector_user": ("{query}", "{contract}", "{units}"),
+        "compactor_user": (
+            "{query}",
+            "{contract}",
+            "{selector_response}",
+            "{units}",
+        ),
+        "auditor_user": (
+            "{query}",
+            "{contract}",
+            "{coverage}",
+            "{selected_units}",
+            "{all_units}",
+        ),
+    }
+    for key, placeholders in required.items():
+        missing = [token for token in placeholders if token not in profile[key]]
+        if missing:
+            raise ValueError(f"{key} is missing placeholders: {missing}")
+    profile["sha256"] = {key: sha256_text(value) for key, value in profile.items()}
+    return profile
+
+
+def render_template(template, **values):
+    rendered = template
+    for key, value in values.items():
+        rendered = rendered.replace("{" + key + "}", value)
+    return rendered
+
+
+def request_signal(query):
+    explicit = "?" in query or REQUEST_START.search(query) or REQUEST_END.search(query)
+    return "explicit_request" if explicit else "no_explicit_request"
+
+
+def parse_contract(raw, query, signal):
+    try:
+        value = json.loads(raw)
+    except (TypeError, json.JSONDecodeError) as exc:
+        return None, "invalid_contract_json", str(exc)
+    if not isinstance(value, dict) or set(value) != {
+        "request_kind",
+        "required_groups",
+        "anchors",
+    }:
+        return None, "invalid_contract_schema", "contract schema mismatch"
+    kind = value["request_kind"]
+    raw_groups = value["required_groups"]
+    anchors = value["anchors"]
+    if kind not in {"question", "topic_only"}:
+        return None, "invalid_contract_schema", "invalid request_kind"
+    if signal == "explicit_request" and kind != "question":
+        return None, "invalid_contract_kind", "explicit request cannot be topic_only"
+    if not isinstance(raw_groups, list) or not isinstance(anchors, list):
+        return None, "invalid_contract_schema", "required_groups and anchors must be lists"
+    if any(
+        not isinstance(anchor, str) or not anchor or anchor not in query
+        for anchor in anchors
+    ):
+        return None, "invalid_contract_anchor", "anchors must be exact query substrings"
+    if len(set(anchors)) != len(anchors):
+        return None, "invalid_contract_constraints", "anchors must be unique"
+    if kind == "topic_only":
+        if raw_groups or anchors:
+            return None, "invalid_contract_constraints", "topic_only requires empty arrays"
+        return {"request_kind": kind, "groups": [], "anchors": []}, None, None
+    if not (1 <= len(raw_groups) <= 6 and 1 <= len(anchors) <= 8):
+        return None, "invalid_contract_constraints", "question group or anchor count is invalid"
+    groups = []
+    for group_index, alternatives in enumerate(raw_groups, 1):
+        if (
+            not isinstance(alternatives, list)
+            or not (1 <= len(alternatives) <= 3)
+            or any(
+                not isinstance(text, str) or not text.strip() or len(text) > 240
+                for text in alternatives
+            )
+            or len(set(alternatives)) != len(alternatives)
+        ):
+            return None, "invalid_contract_constraints", "each group needs 1-3 unique relations"
+        group_id = f"G{group_index}"
+        groups.append(
+            {
+                "id": group_id,
+                "alternatives": [
+                    {"id": f"{group_id}A{alt_index}", "text": text}
+                    for alt_index, text in enumerate(alternatives, 1)
+                ],
+            }
+        )
+    return {"request_kind": kind, "groups": groups, "anchors": anchors}, None, None
+
+
+def empty_selection(query):
+    return {
+        "selection_status": None,
+        "coverage": [],
+        "passage_ids": [],
+        "selected_units": [],
+        "numeric_tokens": numeric_tokens(query),
+        "missing_numeric_tokens": [],
+        "state": None,
+        "error": None,
+    }
+
+
+def invalid_state(stage, kind):
+    return f"invalid_{stage}_{kind}"
+
+
+def parse_selection(raw, contract, units, query, max_ids, max_bundle_chars, stage):
+    known = {unit["id"]: unit for unit in units}
+    payload = empty_selection(query)
+    try:
+        value = json.loads(raw)
+    except (TypeError, json.JSONDecodeError) as exc:
+        return {**payload, "state": invalid_state(stage, "json"), "error": str(exc)}
+    if not isinstance(value, dict) or set(value) != {"status", "coverage", "passage_ids"}:
+        return {**payload, "state": invalid_state(stage, "schema"), "error": "selection schema mismatch"}
+    status = value["status"]
+    coverage = value["coverage"]
+    ids = value["passage_ids"]
+    payload.update(selection_status=status, coverage=coverage, passage_ids=ids)
+    if status not in {"answerable", "unanswerable"}:
+        return {**payload, "state": invalid_state(stage, "schema"), "error": "invalid status"}
+    if not isinstance(coverage, list) or not isinstance(ids, list) or any(
+        not isinstance(item, str) for item in ids
+    ):
+        return {**payload, "state": invalid_state(stage, "schema"), "error": "coverage and IDs must be lists"}
+    if status == "unanswerable":
+        if coverage or ids:
+            return {**payload, "state": invalid_state(stage, "constraints"), "error": "unanswerable requires empty arrays"}
+        return {**payload, "state": "abstained", "error": None}
+    if contract["request_kind"] != "question":
+        return {**payload, "state": invalid_state(stage, "constraints"), "error": "topic-only contract cannot be answerable"}
+
+    group_ids = [group["id"] for group in contract["groups"]]
+    alternatives = {
+        group["id"]: {item["id"] for item in group["alternatives"]}
+        for group in contract["groups"]
+    }
+    parsed_coverage = []
+    for item in coverage:
+        if not isinstance(item, dict) or set(item) != {
+            "group_id",
+            "alternative_id",
+            "passage_ids",
+        }:
+            return {**payload, "state": invalid_state(stage, "schema"), "error": "coverage item schema mismatch"}
+        group_id = item["group_id"]
+        alternative_id = item["alternative_id"]
+        mapped = item["passage_ids"]
+        if (
+            group_id not in alternatives
+            or alternative_id not in alternatives[group_id]
+            or not isinstance(mapped, list)
+            or not mapped
+            or any(not isinstance(source_id, str) or source_id not in known for source_id in mapped)
+            or len(set(mapped)) != len(mapped)
+        ):
+            return {**payload, "state": invalid_state(stage, "constraints"), "error": "coverage mapping is invalid"}
+        parsed_coverage.append(item)
+    if [item["group_id"] for item in parsed_coverage] != group_ids:
+        return {**payload, "state": invalid_state(stage, "constraints"), "error": "coverage must map every group once in order"}
+    if len(set(ids)) == len(ids) and all(item in known for item in ids):
+        payload["selected_units"] = [known[item] for item in ids]
+    if not ids or len(set(ids)) != len(ids) or any(item not in known for item in ids):
+        return {**payload, "state": invalid_state(stage, "constraints"), "error": "passage IDs must be unique and known"}
+    mapped_union = {source_id for item in parsed_coverage for source_id in item["passage_ids"]}
+    ordered_union = [unit["id"] for unit in units if unit["id"] in mapped_union]
+    if ids != ordered_union:
+        return {**payload, "state": invalid_state(stage, "constraints"), "error": "passage IDs must equal mapped union in source order"}
+    if len(ids) > max_ids:
+        return {**payload, "state": invalid_state(stage, "constraints"), "error": f"selection exceeds {max_ids} IDs"}
+    if sum(unit["chars"] for unit in payload["selected_units"]) > max_bundle_chars:
+        return {**payload, "state": invalid_state(stage, "constraints"), "error": "selected text exceeds character cap"}
+    selected_text = "\n".join(unit["text"] for unit in payload["selected_units"])
+    missing = [token for token in payload["numeric_tokens"] if token not in selected_text]
+    payload["missing_numeric_tokens"] = missing
+    if missing:
+        return {**payload, "state": invalid_state(stage, "numeric"), "error": f"missing query numeric tokens: {missing}"}
+    return {**payload, "state": "candidate", "error": None}
+
+
+def parse_audit(raw, group_ids):
+    try:
+        value = json.loads(raw)
+    except (TypeError, json.JSONDecodeError) as exc:
+        return None, f"invalid JSON: {exc}"
+    keys = {
+        "contract_valid",
+        "all_groups_supported",
+        "failed_group_ids",
+        "mismatch_types",
+        "reason",
+    }
+    if not isinstance(value, dict) or set(value) != keys:
+        return None, "invalid auditor schema"
+    if (
+        not isinstance(value["contract_valid"], bool)
+        or not isinstance(value["all_groups_supported"], bool)
+        or not isinstance(value["reason"], str)
+        or not value["reason"].strip()
+    ):
+        return None, "invalid auditor scalar types"
+    failed = value["failed_group_ids"]
+    mismatches = value["mismatch_types"]
+    if (
+        not isinstance(failed, list)
+        or any(item not in group_ids for item in failed)
+        or len(set(failed)) != len(failed)
+    ):
+        return None, "invalid failed_group_ids"
+    if (
+        not isinstance(mismatches, list)
+        or any(item not in MISMATCH_TYPES for item in mismatches)
+        or len(set(mismatches)) != len(mismatches)
+    ):
+        return None, "invalid mismatch_types"
+    passed = value["contract_valid"] and value["all_groups_supported"]
+    if passed != (not failed and not mismatches):
+        return None, "auditor booleans disagree with failure arrays"
+    return value, None
+
+
+def contract_json(contract):
+    return json.dumps(contract, ensure_ascii=False, separators=(",", ":"))
+
+
+def coverage_json(coverage):
+    return json.dumps(coverage, ensure_ascii=False, separators=(",", ":"))
+
+
+def render_selected_units(selected):
+    return "\n\n".join(f"[{unit['id']}]\n{unit['text']}" for unit in selected)
+
+
+def request_single(args, system, prompt, max_tokens, purpose):
+    outputs, attempts = request_chat(
+        args,
+        [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
+        0.0,
+        max_tokens,
+        1,
+        purpose,
+        args.base_url,
+        args.model,
+    )
+    return outputs[0], attempts
+
+
+def config_for(args, profile):
+    return {
+        "dataset": args.dataset,
+        "dataset_sha256": sha256_file(args.dataset),
+        "prompt_file": args.prompt_file,
+        "prompt_file_sha256": sha256_file(args.prompt_file),
+        "prompt_sha256": profile["sha256"],
+        "base_url": args.base_url,
+        "model": args.model,
+        "start_line": args.start_line,
+        "count": args.count,
+        "temperature": 0.0,
+        "contract_max_tokens": args.contract_max_tokens,
+        "selector_max_tokens": args.selector_max_tokens,
+        "compactor_max_tokens": args.compactor_max_tokens,
+        "auditor_max_tokens": args.auditor_max_tokens,
+        "adaptive_max_tokens": args.adaptive_max_tokens,
+        "max_unit_chars": args.max_unit_chars,
+        "max_ids": args.max_ids,
+        "max_bundle_chars": args.max_bundle_chars,
+        "request_signal_version": "question-mark-or-request-verb-v1",
+        "source_field": "cleaned_text",
+        "selection": "fresh_official_contiguous",
+    }
+
+
+def screen_record(args, config, profile, line, record):
+    query = record["query"]
+    target_index = int(record["sugg_idx"])
+    target = record["sources"][target_index].get("cleaned_text", "")
+    if not target:
+        raise ValueError("empty target source")
+    units = build_units(target, args.max_unit_chars)
+    signal = request_signal(query)
+
+    contract_prompt = render_template(
+        profile["contract_user"], query=query, request_signal=signal
+    )
+    contract_raw, contract_attempts = request_single(
+        args,
+        profile["contract_system"],
+        contract_prompt,
+        args.contract_max_tokens,
+        f"v18:line-{line}:contract",
+    )
+    contract, contract_state, contract_error = parse_contract(
+        contract_raw, query, signal
+    )
+
+    selector_prompt = None
+    selector_raw = None
+    selector_attempts = []
+    initial_selection = empty_selection(query)
+    selection = empty_selection(query)
+    compactor_prompt = None
+    compactor_raw = None
+    compactor_attempts = []
+    compactor_error = None
+    repair_used = False
+    coverage_prompt = None
+    coverage_raw = None
+    coverage_attempts = []
+    coverage_audit = None
+    coverage_error = None
+    direction_prompt = None
+    direction_raw = None
+    direction_attempts = []
+    direction_audit = None
+    direction_error = None
+
+    if contract is None:
+        classification = contract_state
+        classification_error = contract_error
+    elif contract["request_kind"] == "topic_only":
+        classification = "abstained_topic"
+        classification_error = None
+    else:
+        rendered_units = render_units(units)
+        selector_prompt = render_template(
+            profile["selector_user"],
+            query=query,
+            contract=contract_json(contract),
+            units=rendered_units,
+        )
+        selector_raw, selector_attempts = request_single(
+            args,
+            profile["selector_system"],
+            selector_prompt,
+            args.selector_max_tokens,
+            f"v18:line-{line}:select",
+        )
+        initial_selection = parse_selection(
+            selector_raw,
+            contract,
+            units,
+            query,
+            args.max_ids,
+            args.max_bundle_chars,
+            "selector",
+        )
+        selection = initial_selection
+        if str(initial_selection["state"]).startswith("invalid_selector_"):
+            repair_used = True
+            compactor_prompt = render_template(
+                profile["compactor_user"],
+                query=query,
+                contract=contract_json(contract),
+                selector_response=selector_raw,
+                units=rendered_units,
+            )
+            compactor_raw, compactor_attempts = request_single(
+                args,
+                profile["compactor_system"],
+                compactor_prompt,
+                args.compactor_max_tokens,
+                f"v18:line-{line}:compact",
+            )
+            selection = parse_selection(
+                compactor_raw,
+                contract,
+                units,
+                query,
+                args.max_ids,
+                args.max_bundle_chars,
+                "compactor",
+            )
+            compactor_error = selection["error"]
+        classification = selection["state"]
+        classification_error = selection["error"]
+        if selection["state"] == "candidate":
+            audit_values = {
+                "query": query,
+                "contract": contract_json(contract),
+                "coverage": coverage_json(selection["coverage"]),
+                "selected_units": render_selected_units(selection["selected_units"]),
+                "all_units": rendered_units,
+            }
+            coverage_prompt = render_template(profile["auditor_user"], **audit_values)
+            coverage_raw, coverage_attempts = request_single(
+                args,
+                profile["coverage_system"],
+                coverage_prompt,
+                args.auditor_max_tokens,
+                f"v18:line-{line}:coverage-audit",
+            )
+            group_ids = {group["id"] for group in contract["groups"]}
+            coverage_audit, coverage_error = parse_audit(coverage_raw, group_ids)
+            if coverage_audit is None:
+                classification = "invalid_coverage_auditor"
+                classification_error = coverage_error
+            elif not (
+                coverage_audit["contract_valid"]
+                and coverage_audit["all_groups_supported"]
+            ):
+                classification = "rejected_by_coverage_auditor"
+                classification_error = coverage_audit["reason"]
+            else:
+                direction_prompt = coverage_prompt
+                direction_raw, direction_attempts = request_single(
+                    args,
+                    profile["direction_system"],
+                    direction_prompt,
+                    args.auditor_max_tokens,
+                    f"v18:line-{line}:direction-audit",
+                )
+                direction_audit, direction_error = parse_audit(
+                    direction_raw, group_ids
+                )
+                if direction_audit is None:
+                    classification = "invalid_direction_auditor"
+                    classification_error = direction_error
+                elif not (
+                    direction_audit["contract_valid"]
+                    and direction_audit["all_groups_supported"]
+                ):
+                    classification = "rejected_by_direction_auditor"
+                    classification_error = direction_audit["reason"]
+                else:
+                    classification = "active"
+                    classification_error = None
+
+    return {
+        "status": "ok",
+        "line": line,
+        "query": query,
+        "target_index": target_index,
+        "target_rank": target_index + 1,
+        "target_source_sha256": sha256_text(target),
+        "target_source_chars": len(target),
+        "config": config,
+        "units": units,
+        "request_signal": signal,
+        "contract_system_prompt": profile["contract_system"],
+        "contract_prompt": contract_prompt,
+        "contract_prompt_sha256": sha256_text(contract_prompt),
+        "contract_raw_response": contract_raw,
+        "contract_attempts": contract_attempts,
+        "contract": contract,
+        "contract_state": contract_state,
+        "contract_error": contract_error,
+        "selector_system_prompt": profile["selector_system"] if selector_prompt else None,
+        "selector_prompt": selector_prompt,
+        "selector_prompt_sha256": sha256_text(selector_prompt) if selector_prompt else None,
+        "selector_raw_response": selector_raw,
+        "selector_attempts": selector_attempts,
+        "initial_selection": initial_selection,
+        "selection_repair_used": repair_used,
+        "compactor_system_prompt": profile["compactor_system"] if compactor_prompt else None,
+        "compactor_prompt": compactor_prompt,
+        "compactor_prompt_sha256": sha256_text(compactor_prompt) if compactor_prompt else None,
+        "compactor_raw_response": compactor_raw,
+        "compactor_attempts": compactor_attempts,
+        "compactor_error": compactor_error,
+        **selection,
+        "selected_chars": sum(unit["chars"] for unit in selection["selected_units"]),
+        "coverage_system_prompt": profile["coverage_system"] if coverage_prompt else None,
+        "coverage_prompt": coverage_prompt,
+        "coverage_raw_response": coverage_raw,
+        "coverage_attempts": coverage_attempts,
+        "coverage_audit": coverage_audit,
+        "coverage_error": coverage_error,
+        "direction_system_prompt": profile["direction_system"] if direction_prompt else None,
+        "direction_prompt": direction_prompt,
+        "direction_raw_response": direction_raw,
+        "direction_attempts": direction_attempts,
+        "direction_audit": direction_audit,
+        "direction_error": direction_error,
+        "classification": classification,
+        "classification_error": classification_error,
+        "active": classification == "active",
+    }
+
+
+def render_report(args, rows):
+    ok = [row for row in rows if row.get("status") == "ok"]
+    errors = [row for row in rows if row.get("status") == "error"]
+    states = Counter(row.get("classification") for row in ok)
+    active = [row for row in ok if row.get("active")]
+    fields = (
+        "contract_attempts",
+        "selector_attempts",
+        "compactor_attempts",
+        "coverage_attempts",
+        "direction_attempts",
+    )
+    attempts = [
+        attempt for row in ok for field in fields for attempt in row.get(field, [])
+    ]
+    lines = [
+        "# Evolved Prompt v18 Grouped-Contract Development Screen",
+        "",
+        f"- Official lines: `{args.start_line}-{args.start_line + args.count - 1}`",
+        f"- Completed: `{len(ok)}/{args.count}`; errors: `{len(errors)}`",
+        f"- Machine-active: `{len(active)}/{args.count}`",
+        f"- Selection compaction repairs used: `{sum(row.get('selection_repair_used', False) for row in ok)}`",
+        "- No answer-model calls are made in this phase.",
+        "",
+        "## Classification",
+        "",
+        "| State | Count |",
+        "|---|---:|",
+    ]
+    for state, count in sorted(states.items()):
+        lines.append(f"| `{state}` | {count} |")
+    lines.extend(
+        [
+            "",
+            "## Active Candidates",
+            "",
+            "| Line | Groups | IDs | Chars | Repair | Query |",
+            "|---:|---:|---|---:|---:|---|",
+        ]
+    )
+    for row in active:
+        query = row["query"].replace("|", "&#124;")
+        lines.append(
+            f"| {row['line']} | {len(row['contract']['groups'])} | "
+            f"`{', '.join(row['passage_ids'])}` | {row['selected_chars']} | "
+            f"`{'yes' if row['selection_repair_used'] else 'no'}` | {query} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Execution",
+            "",
+            f"- Successful API batches: `{sum(attempt.get('status_code') == 200 for attempt in attempts)}`",
+            f"- Additional attempts: `{sum(max(0, len(row.get(field, [])) - 1) for row in ok for field in fields if row.get(field))}`",
+            f"- Length finishes: `{sum(reason == 'length' for attempt in attempts for reason in attempt.get('finish_reasons', []))}`",
+            "",
+            f"Answer evaluation remains blocked until independent reconstruction and a complete manual audit of all {args.count} rows pass the frozen gate.",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
+def main():
+    args = parse_args()
+    if min(
+        args.workers,
+        args.count,
+        args.max_unit_chars,
+        args.max_ids,
+        args.max_bundle_chars,
+    ) < 1:
+        raise SystemExit("worker, count, unit, ID, and bundle limits must be positive")
+    dataset = load_dataset(args.dataset)
+    expected_lines = list(range(args.start_line, args.start_line + args.count))
+    if expected_lines[-1] > len(dataset):
+        raise ValueError("requested range exceeds dataset")
+    profile = load_prompt(args.prompt_file)
+    config = config_for(args, profile)
+    existing = load_jsonl(args.output_jsonl) if args.resume else []
+    rows = {
+        row["line"]: row
+        for row in existing
+        if row.get("status") == "ok" and row.get("config") == config
+    }
+    pending = [line for line in expected_lines if line not in rows]
+    print(
+        f"v18 grouped screen: {len(rows)}/{args.count} reusable, {len(pending)} pending",
+        flush=True,
+    )
+    lock = threading.Lock()
+    with ThreadPoolExecutor(max_workers=min(args.workers, max(1, len(pending)))) as pool:
+        futures = {
+            pool.submit(screen_record, args, config, profile, line, dataset[line - 1]): line
+            for line in pending
+        }
+        for completed, future in enumerate(as_completed(futures), 1):
+            line = futures[future]
+            try:
+                row = future.result()
+            except Exception as exc:
+                row = {
+                    "status": "error",
+                    "line": line,
+                    "query": dataset[line - 1].get("query", ""),
+                    "config": config,
+                    "error": repr(exc),
+                    "traceback": traceback.format_exc(),
+                }
+            with lock:
+                rows[line] = row
+                write_jsonl(args.output_jsonl, rows.values())
+            print(
+                f"  completed {completed}/{len(pending)}; line {line}: "
+                f"{row['status']} {row.get('classification', '')}",
+                flush=True,
+            )
+    ordered = [rows[line] for line in expected_lines]
+    write_jsonl(args.output_jsonl, ordered)
+    report = render_report(args, ordered)
+    Path(args.output_md).write_text(report, encoding="utf-8")
+    print(report)
+
+
+if __name__ == "__main__":
+    main()

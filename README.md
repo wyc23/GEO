@@ -1,15 +1,15 @@
 # GEO: Generative Engine Optimization
 
-## Current B2B vLLM Experiment
+## Current Experiment State
 
-The current reproducible experiment runs all GEO improve methods and the three
-non-subjective citation metrics on vendor-owned targets from the local B2B
-dataset.
+This fork evaluates the original GEO improvement methods and grounded prompt
+variants with self-hosted OpenAI-compatible models. The current campaign covers
+the official GEO benchmark and local vendor-linked B2B/B2C datasets.
 
-- Start with `HANDOFF.md` for the current project state.
-- Read `EXPERIMENT_RESULTS_GUIDE.md` for the result schema, experiment command,
-  code-to-result mapping, caveats, and inspection examples.
-- Run `python analyze_vllm_results.py --summary` to verify the committed result.
+- Start with [`HANDOFF.md`](HANDOFF.md) for the current project state and entry points.
+- Read [`CURRENT_GEO_EXPERIMENT_REPORT.md`](CURRENT_GEO_EXPERIMENT_REPORT.md) for the consolidated results.
+- See [`artifacts/results/README.md`](artifacts/results/README.md) for versioned full-result archives and restoration instructions.
+- Read [`EXPERIMENT_RESULTS_GUIDE.md`](EXPERIMENT_RESULTS_GUIDE.md) for the legacy B2B/B2C result schema and inspection examples.
 
 <div class="badge-container">
     <a href="https://generative-engines.com/GEO/" class="badge">
@@ -43,9 +43,10 @@ dataset.
 2. conda activate geo
 3. pip install -r requirements.txt
 
-### Using Ollama (New Default)
+### Using Ollama (Legacy Optional Backend)
 
-This project now uses Ollama for local LLM inference. See [OLLAMA_SETUP.md](OLLAMA_SETUP.md) for detailed setup instructions.
+The current experiments use OpenAI-compatible vLLM endpoints. Ollama remains
+available for legacy local inference; see [OLLAMA_SETUP.md](OLLAMA_SETUP.md).
 
 **Quick Start:**
 1. Install Ollama: https://ollama.ai/
@@ -119,7 +120,7 @@ Notes:
 
 ## Leaderboard
 
-Leaderboard is available at: [https://huggingface.co/spaces/Pranjal2041/GEO-bench](leaderboard)
+Leaderboard is available at: [https://huggingface.co/spaces/Pranjal2041/GEO-bench](https://huggingface.co/spaces/Pranjal2041/GEO-bench)
 
 ## Citation
 

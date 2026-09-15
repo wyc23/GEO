@@ -49,6 +49,7 @@ coverage.xml
 *.py,cover
 .hypothesis/
 .pytest_cache/
+.geo_runs/
 cover/
 
 # Translations
@@ -165,10 +166,16 @@ scratch/
 *.json
 *.pkl
 
+# Generated experiment rows stay local by default. Curated, compressed results
+# are versioned under artifacts/results/ to avoid GitHub's per-file limit.
+*.jsonl
+!unique_words_reversal_cases.jsonl
+
 # Local/archived datasets not used by the committed vLLM B2B experiment.
 geo_bench_like_b2b_260412.jsonl
 geo_bench_like_b2c_260412.jsonl
 geo_bench_like_b2b_all_false_report.jsonl
+official_geo_bench_test.jsonl
 
 # Keep the structured B2C filter summary despite the general *.json rule.
 !b2c_vendor_filter_summary.json

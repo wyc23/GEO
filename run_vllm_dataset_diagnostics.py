@@ -45,7 +45,6 @@ def parse_args():
     parser.add_argument("--optimization-temperature", type=float, default=0.0)
     parser.add_argument("--eval-temperature", type=float, default=0.0)
     parser.add_argument("--retries", type=int, default=3)
-    parser.add_argument("--max-source-chars", type=int, default=5000)
     parser.add_argument("--fail-fast", action="store_true")
     return parser.parse_args()
 
@@ -263,7 +262,7 @@ def main():
             print(f"Skipped: {reasons}", flush=True)
             continue
         try:
-            baseline_prompt = oneq.build_answer_prompt(query, sources, args.max_source_chars)
+            baseline_prompt = oneq.build_answer_prompt(query, sources)
             print("Generating baseline answer", flush=True)
             baseline_answer, baseline_attempts = oneq.vllm_chat(
                 messages=[{"role": "user", "content": baseline_prompt}],
@@ -319,7 +318,7 @@ def main():
                         method_block["optimization_error"] = repr(exc)
                 method_sources = sources[:idx] + [method_block["optimized_summary"]] + sources[idx + 1:]
                 try:
-                    answer_prompt = oneq.build_answer_prompt(query, method_sources, args.max_source_chars)
+                    answer_prompt = oneq.build_answer_prompt(query, method_sources)
                     answer, answer_attempts = oneq.vllm_chat(
                         messages=[{"role": "user", "content": answer_prompt}],
                         model=args.model,

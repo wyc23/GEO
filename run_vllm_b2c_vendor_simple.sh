@@ -15,6 +15,5 @@ python run_vllm_dataset_diagnostics.py \
   --optimization-max-tokens 4096 \
   --answer-temperature 0.5 \
   --optimization-temperature 0.0 \
-  --max-source-chars 5000 \
   --retries 3 \
   --resume

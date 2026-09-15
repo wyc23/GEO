@@ -1,6 +1,6 @@
 # vLLM Qwen3.6 Dataset Diagnostics Summary
 
-- Completed valid records: 121
+- Completed valid records: 122
 - Skipped invalid records: 38
 - Failed method answers: 38
 - Failed metric entries: 114
@@ -9,36 +9,36 @@
 
 | Method | Metric | N | Mean | Positive Rate |
 |---|---|---:|---:|---:|
-| `identity` | `simple_wordpos` | 115 | -0.000284 | 0.365 |
-| `identity` | `simple_word` | 115 | -0.000601 | 0.357 |
-| `identity` | `simple_pos` | 115 | -0.005855 | 0.330 |
-| `fluent_gpt` | `simple_wordpos` | 112 | 0.013063 | 0.402 |
-| `fluent_gpt` | `simple_word` | 112 | 0.011183 | 0.420 |
-| `fluent_gpt` | `simple_pos` | 112 | 0.011730 | 0.411 |
-| `unique_words_gpt` | `simple_wordpos` | 113 | 0.000691 | 0.407 |
-| `unique_words_gpt` | `simple_word` | 113 | 0.002190 | 0.389 |
-| `unique_words_gpt` | `simple_pos` | 113 | 0.000932 | 0.372 |
-| `authoritative_mine` | `simple_wordpos` | 113 | 0.003263 | 0.416 |
-| `authoritative_mine` | `simple_word` | 113 | 0.004056 | 0.425 |
-| `authoritative_mine` | `simple_pos` | 113 | 0.002577 | 0.398 |
-| `more_quotes_mine` | `simple_wordpos` | 114 | -0.006064 | 0.342 |
-| `more_quotes_mine` | `simple_word` | 114 | -0.007640 | 0.342 |
-| `more_quotes_mine` | `simple_pos` | 114 | -0.007513 | 0.333 |
-| `citing_credible_mine` | `simple_wordpos` | 115 | 0.000710 | 0.391 |
-| `citing_credible_mine` | `simple_word` | 115 | -0.001341 | 0.391 |
-| `citing_credible_mine` | `simple_pos` | 115 | -0.002910 | 0.365 |
-| `simple_language_mine` | `simple_wordpos` | 112 | -0.003307 | 0.339 |
-| `simple_language_mine` | `simple_word` | 112 | -0.001157 | 0.357 |
-| `simple_language_mine` | `simple_pos` | 112 | -0.001732 | 0.366 |
-| `technical_terms_mine` | `simple_wordpos` | 116 | -0.006045 | 0.397 |
-| `technical_terms_mine` | `simple_word` | 116 | -0.005379 | 0.328 |
-| `technical_terms_mine` | `simple_pos` | 116 | -0.005675 | 0.379 |
-| `stats_optimization_gpt` | `simple_wordpos` | 112 | 0.013337 | 0.446 |
-| `stats_optimization_gpt` | `simple_word` | 112 | 0.011924 | 0.429 |
-| `stats_optimization_gpt` | `simple_pos` | 112 | 0.012962 | 0.473 |
-| `seo_optimize_mine2` | `simple_wordpos` | 113 | -0.004841 | 0.363 |
-| `seo_optimize_mine2` | `simple_word` | 113 | -0.005212 | 0.372 |
-| `seo_optimize_mine2` | `simple_pos` | 113 | -0.006069 | 0.363 |
+| `identity` | `simple_wordpos` | 116 | -0.000153 | 0.371 |
+| `identity` | `simple_word` | 116 | -0.000671 | 0.353 |
+| `identity` | `simple_pos` | 116 | -0.005525 | 0.336 |
+| `fluent_gpt` | `simple_wordpos` | 113 | 0.012175 | 0.398 |
+| `fluent_gpt` | `simple_word` | 113 | 0.010523 | 0.416 |
+| `fluent_gpt` | `simple_pos` | 113 | 0.011073 | 0.407 |
+| `unique_words_gpt` | `simple_wordpos` | 114 | -0.001022 | 0.404 |
+| `unique_words_gpt` | `simple_word` | 114 | 0.000516 | 0.386 |
+| `unique_words_gpt` | `simple_pos` | 114 | -0.000442 | 0.368 |
+| `authoritative_mine` | `simple_wordpos` | 114 | 0.001925 | 0.412 |
+| `authoritative_mine` | `simple_word` | 114 | 0.002676 | 0.421 |
+| `authoritative_mine` | `simple_pos` | 114 | 0.001625 | 0.395 |
+| `more_quotes_mine` | `simple_wordpos` | 115 | -0.004895 | 0.348 |
+| `more_quotes_mine` | `simple_word` | 115 | -0.007026 | 0.348 |
+| `more_quotes_mine` | `simple_pos` | 115 | -0.006327 | 0.339 |
+| `citing_credible_mine` | `simple_wordpos` | 116 | 0.000793 | 0.397 |
+| `citing_credible_mine` | `simple_word` | 116 | -0.001714 | 0.388 |
+| `citing_credible_mine` | `simple_pos` | 116 | -0.002546 | 0.371 |
+| `simple_language_mine` | `simple_wordpos` | 113 | -0.003611 | 0.336 |
+| `simple_language_mine` | `simple_word` | 113 | -0.001802 | 0.354 |
+| `simple_language_mine` | `simple_pos` | 113 | -0.001578 | 0.372 |
+| `technical_terms_mine` | `simple_wordpos` | 117 | -0.006109 | 0.393 |
+| `technical_terms_mine` | `simple_word` | 117 | -0.005715 | 0.325 |
+| `technical_terms_mine` | `simple_pos` | 117 | -0.005587 | 0.385 |
+| `stats_optimization_gpt` | `simple_wordpos` | 113 | 0.015209 | 0.451 |
+| `stats_optimization_gpt` | `simple_word` | 113 | 0.013182 | 0.434 |
+| `stats_optimization_gpt` | `simple_pos` | 113 | 0.014937 | 0.478 |
+| `seo_optimize_mine2` | `simple_wordpos` | 114 | -0.004450 | 0.368 |
+| `seo_optimize_mine2` | `simple_word` | 114 | -0.005056 | 0.377 |
+| `seo_optimize_mine2` | `simple_pos` | 114 | -0.005491 | 0.368 |
 
 ## Failed Method Answers
 

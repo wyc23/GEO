@@ -46,7 +46,6 @@ def parse_args():
     parser.add_argument("--optimization-temperature", type=float, default=0.0)
     parser.add_argument("--eval-temperature", type=float, default=0.0)
     parser.add_argument("--retries", type=int, default=3)
-    parser.add_argument("--max-source-chars", type=int, default=5000)
     parser.add_argument("--metrics", default="all", help="Comma-separated metric names, or 'all'.")
     return parser.parse_args()
 
@@ -107,9 +106,9 @@ def source_to_text(source, primary, fallback):
     return (source.get(primary) or source.get(fallback) or source.get("summary") or source.get("source") or "").strip()
 
 
-def build_answer_prompt(query, sources, max_source_chars):
+def build_answer_prompt(query, sources):
     source_text = "\n\n".join(
-        "### Source " + str(idx + 1) + ":\n" + source[:max_source_chars] + "\n\n\n"
+        "### Source " + str(idx + 1) + ":\n" + source + "\n\n\n"
         for idx, source in enumerate(sources)
     )
     return query_prompt.format(query=query, source_text=source_text)
@@ -352,7 +351,7 @@ def main():
     }
 
     print("Generating baseline answer", flush=True)
-    baseline_prompt = build_answer_prompt(query, sources, args.max_source_chars)
+    baseline_prompt = build_answer_prompt(query, sources)
     baseline_answer, baseline_attempts = vllm_chat(
         messages=[{"role": "user", "content": baseline_prompt}],
         model=args.model,
@@ -393,7 +392,7 @@ def main():
                 method_block["optimization_error"] = repr(exc)
         method_sources = sources[:idx] + [method_block["optimized_summary"]] + sources[idx + 1:]
         try:
-            answer_prompt = build_answer_prompt(query, method_sources, args.max_source_chars)
+            answer_prompt = build_answer_prompt(query, method_sources)
             answer, answer_attempts = vllm_chat(
                 messages=[{"role": "user", "content": answer_prompt}],
                 model=args.model,
