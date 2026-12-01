@@ -1,0 +1,29 @@
+# Vendor evaluator pilot
+
+Recommendation denominator uses frozen query labels, not judge predictions.
+Support is a model-judged target-vendor claim proxy, not complete answer factuality.
+
+| Method | Valid/total | Alias mention | Judge mention | Positive/eligible | Top/eligible |
+|---|---:|---:|---:|---:|---:|
+| baseline | 3/4 | 2/4 | 1/3 | 1/1 | 0/1 |
+| identity | 3/4 | 2/4 | 1/3 | 1/1 | 0/1 |
+| fluent_gpt | 4/4 | 2/4 | 2/4 | 2/2 | 0/2 |
+| unique_words_gpt | 3/4 | 2/4 | 1/3 | 0/1 | 0/1 |
+| authoritative_mine | 3/4 | 2/4 | 1/3 | 1/1 | 0/1 |
+| more_quotes_mine | 4/4 | 0/4 | 0/4 | 0/2 | 0/2 |
+| citing_credible_mine | 2/4 | 2/4 | 0/2 | 0/0 | 0/0 |
+| simple_language_mine | 4/4 | 3/4 | 3/4 | 2/2 | 0/2 |
+| technical_terms_mine | 4/4 | 2/4 | 2/4 | 2/2 | 0/2 |
+| stats_optimization_gpt | 3/4 | 2/4 | 1/3 | 1/1 | 0/1 |
+| seo_optimize_mine2 | 4/4 | 2/4 | 2/4 | 2/2 | 0/2 |
+
+Query eligibility judge/frozen disagreements: 22/37.
+Alias/judge mention disagreements: 0/37.
+
+| Claim support | supported | unsupported | uncertain |
+|---|---:|---:|---:|
+| original_support | 20 | 0 | 0 |
+| supplied_support | 20 | 0 | 0 |
+
+Counts include identity reuse and any identical cached answers; not independent observations.
+No target-vendor claims means support is not applicable, not perfect factuality.

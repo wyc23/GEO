@@ -179,3 +179,18 @@ official_geo_bench_test.jsonl
 
 # Keep the structured B2C filter summary despite the general *.json rule.
 !b2c_vendor_filter_summary.json
+!archive/2026_09_qwen_prompt_evolution/data/b2c_vendor_filter_summary.json
+!archive/2026_09_qwen_prompt_evolution/data/unique_words_reversal_cases.jsonl
+
+# Local release/zip bundles and temporary process files stay local.
+releases/
+*.zip
+*.pid
+*.lock
+*.tmp
+
+# Local model-service credentials; NEVER commit any API key or service config!
+task1027/llm_service*.md
+*llm_service*.md
+*api_key*
+*oc_api*

@@ -1,0 +1,133 @@
+# 证据重组实验进度
+
+```json
+{
+  "phase": "running",
+  "pid": 2415410,
+  "models": {
+    "deepseek": {
+      "phase": "complete",
+      "completed": [
+        "B2B:52",
+        "B2B:100",
+        "B2B:114",
+        "B2B:35",
+        "B2B:7",
+        "B2B:56",
+        "B2B:149",
+        "B2B:21",
+        "B2B:121",
+        "B2B:137",
+        "B2B:11",
+        "B2B:59",
+        "B2B:61",
+        "B2B:128",
+        "B2B:111",
+        "B2B:47",
+        "B2C:36",
+        "B2C:116",
+        "B2C:146",
+        "B2C:65",
+        "B2C:149",
+        "B2C:53",
+        "B2C:39",
+        "B2C:102",
+        "B2C:76",
+        "B2C:58",
+        "B2C:41",
+        "B2C:106",
+        "B2C:29",
+        "B2C:64",
+        "B2C:13",
+        "B2C:160"
+      ],
+      "failed": {},
+      "condition_rows": 384
+    },
+    "qwen36": {
+      "phase": "running",
+      "completed": [
+        "B2B:52",
+        "B2B:100",
+        "B2B:114",
+        "B2B:35",
+        "B2B:7",
+        "B2B:56",
+        "B2B:149",
+        "B2B:21",
+        "B2B:137",
+        "B2B:121",
+        "B2B:11",
+        "B2B:59",
+        "B2B:61",
+        "B2B:128",
+        "B2B:47",
+        "B2B:111",
+        "B2C:116",
+        "B2C:36",
+        "B2C:146",
+        "B2C:65",
+        "B2C:149",
+        "B2C:53",
+        "B2C:102",
+        "B2C:39",
+        "B2C:76",
+        "B2C:41",
+        "B2C:58",
+        "B2C:29",
+        "B2C:106",
+        "B2C:64",
+        "B2C:160"
+      ],
+      "failed": {
+        "B2C:13": {
+          "exit_code": 1,
+          "log": "/home/wyc/work/GEO/experiments/task1027/grounded_brand_followup32_v1/models/qwen36/queries/B2C_13/worker.log"
+        }
+      },
+      "condition_rows": 381
+    },
+    "qwen38u": {
+      "phase": "complete",
+      "completed": [
+        "B2B:52",
+        "B2B:100",
+        "B2B:114",
+        "B2B:35",
+        "B2B:7",
+        "B2B:56",
+        "B2B:149",
+        "B2B:21",
+        "B2B:121",
+        "B2B:137",
+        "B2B:11",
+        "B2B:59",
+        "B2B:61",
+        "B2B:128",
+        "B2B:111",
+        "B2B:47",
+        "B2C:36",
+        "B2C:116",
+        "B2C:146",
+        "B2C:65",
+        "B2C:149",
+        "B2C:53",
+        "B2C:102",
+        "B2C:39",
+        "B2C:76",
+        "B2C:58",
+        "B2C:41",
+        "B2C:29",
+        "B2C:106",
+        "B2C:64",
+        "B2C:160",
+        "B2C:13"
+      ],
+      "failed": {},
+      "condition_rows": 384
+    }
+  },
+  "active": {},
+  "updated_at": 1794497808.3020058
+}
+```

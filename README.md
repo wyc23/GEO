@@ -1,15 +1,13 @@
 # GEO: Generative Engine Optimization
 
-## Current Experiment State
+## Current Experiment State (`task1027` Commercial GEO Campaign — Updated 2026-12-01)
 
-This fork evaluates the original GEO improvement methods and grounded prompt
-variants with self-hosted OpenAI-compatible models. The current campaign covers
-the official GEO benchmark and local vendor-linked B2B/B2C datasets.
+This repository evaluates **8 original GEO methods** alongside **2 novel query-free, zero-hallucination GEO methods** (`our_blind_entity_struct_v1` & `our_brand_fact_anchor_v1`) across **320 real-world commercial queries** (`160` B2B + `160` B2C, `3,200` full-length webpages) and **5 deterministic objective metrics** (`WC`, `PC`, `PAWC`, `Brand Mention`, `Same-Sentence Joint Citation`), plus 3 controlled mechanism validation experiments (`5 vs 10 sources`, `concise ~109-word answers`, and `trimming low-relevance distractor sources`).
 
-- Start with [`HANDOFF.md`](HANDOFF.md) for the current project state and entry points.
-- Read [`CURRENT_GEO_EXPERIMENT_REPORT.md`](CURRENT_GEO_EXPERIMENT_REPORT.md) for the consolidated results.
-- See [`artifacts/results/README.md`](artifacts/results/README.md) for versioned full-result archives and restoration instructions.
-- Read [`EXPERIMENT_RESULTS_GUIDE.md`](EXPERIMENT_RESULTS_GUIDE.md) for the legacy B2B/B2C result schema and inspection examples.
+- **Self-Contained Final Report (Formulas + Prompts + Full 320-Query Tables + 3 Controlled Validations)**: [`TASK1027_FINAL_REPORT_CN.md`](TASK1027_FINAL_REPORT_CN.md)
+- **Project Overview & Directory Guide**: [`HANDOFF.md`](HANDOFF.md)
+- **Versioned `task1027` Compressed Results (`32.4 MB` `.jsonl.zst` + SHA-256)**: [`artifacts/task1027/README.md`](artifacts/task1027/README.md) (restore via `./restore_task1027_results.sh`)
+- **Archived Sep 2026 Qwen Split-Model & Prompt-Evolution Experiments**: [`archive/2026_09_qwen_prompt_evolution/`](archive/2026_09_qwen_prompt_evolution/) and [`artifacts/results/README.md`](artifacts/results/README.md)
 
 <div class="badge-container">
     <a href="https://generative-engines.com/GEO/" class="badge">
@@ -45,8 +43,8 @@ the official GEO benchmark and local vendor-linked B2B/B2C datasets.
 
 ### Using Ollama (Legacy Optional Backend)
 
-The current experiments use OpenAI-compatible vLLM endpoints. Ollama remains
-available for legacy local inference; see [OLLAMA_SETUP.md](OLLAMA_SETUP.md).
+The current experiments use OpenAI-compatible LLM endpoints. Ollama remains
+available for legacy local inference; see [`archive/2026_09_qwen_prompt_evolution/docs/OLLAMA_SETUP.md`](archive/2026_09_qwen_prompt_evolution/docs/OLLAMA_SETUP.md).
 
 **Quick Start:**
 1. Install Ollama: https://ollama.ai/

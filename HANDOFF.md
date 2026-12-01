@@ -1,93 +1,57 @@
-# GEO 当前交接说明
+# GEO 项目当前交接与目录结构说明 (`HANDOFF.md`)
 
-更新时间：2026-09-15（Asia/Shanghai）
+更新时间：2026-12-01（Asia/Shanghai）
 
-当前仓库有三条需要区分的实验线：
+---
 
-1. 原始 GEO prompts + `qwen3.8-27b-unsensored` optimizer + `qwen3.6-27b`
-   answer model 的 split-model 复现实验。
-2. `refined_prompt.md` + `qwen3.6-27b` 的官方前 50 条实验。
-3. 从 Quotations 方法发展出的 grounded evidence prompt 演化（v1-v23）。
+## 一、 核心结论与主入口报告
 
-总报告见 [`CURRENT_GEO_EXPERIMENT_REPORT.md`](CURRENT_GEO_EXPERIMENT_REPORT.md)，
-完整结果归档见 [`artifacts/results/README.md`](artifacts/results/README.md)。
+- **自包含终极实验总报告（含 5 项指标数学公式、原创方法完整英文提示词、320 题全量 10 方法四维对比大表及 3 项受控机制验证实验）**：
+  - [`TASK1027_FINAL_REPORT_CN.md`](TASK1027_FINAL_REPORT_CN.md)
+- **全量与验证实验 CSV 汇总表**：
+  - 320 题 × 10 方法 × 5 指标汇总表：[`experiments/task1027/full320_unified_10methods_analysis_v1/unified_320_10methods_5metrics_summary.csv`](experiments/task1027/full320_unified_10methods_analysis_v1/unified_320_10methods_5metrics_summary.csv)
+  - 3,200 篇网页全量质量审计明细表：[`experiments/task1027/full_dataset_audit_v1/sources_3200_audit_detail.csv`](experiments/task1027/full_dataset_audit_v1/sources_3200_audit_detail.csv)
+  - 5 条 Source vs 10 条 Source 受控对比表：[`experiments/task1027/validation_5sources_vs_10sources_32q_v1/comparison_5vs10_summary.csv`](experiments/task1027/validation_5sources_vs_10sources_32q_v1/comparison_5vs10_summary.csv)
+  - 控制短回答长度 vs 截短低相关干扰 Source 对比表：[`experiments/task1027/validation_answer_len_and_source_trim_16q_v1/comparison_2strategies_summary.csv`](experiments/task1027/validation_answer_len_and_source_trim_16q_v1/comparison_2strategies_summary.csv)
 
-## 1. 原始 Prompt Split-Model 实验
+---
 
-实验配置：
+## 二、 整理后的仓库目录结构
 
-- improve：HT-3:8001 的 `qwen3.8-27b-unsensored`，temperature 0；
-- answer：HT-3:8000 的 `qwen3.6-27b`，temperature 0.5；
-- prompts：公开 GEO commit `c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888` 的原始模板；
-- 每个唯一 condition 生成 5 个 answers；
-- evaluation：`simple_wordpos`、`simple_word`、`simple_pos`，不运行主观 G-Eval。
+1. **根目录核心脚本（`task1027` 主实验线与复现入口）**
+   - **数据集质检与准备**：`task1027_prepare.py`、`run_task1027_full_dataset_audit.py`
+   - **全量 320 题实验运行器**：
+     - 原版 8 方法全量评测：`run_task1027_full320_objective.py`
+     - 原创 2 方法快速迭代（32 题）与全量评测（320 题）：`run_task1027_fast_iter32.py`、`run_task1027_full320_new_methods.py`
+   - **3 项受控机制验证实验运行器**：
+     - `5 vs 10` 条 Source 对比：`run_task1027_5sources_validation.py`
+     - 短回答约束 & 截短低相关干扰源对比：`run_task1027_answer_len_and_source_trim.py`
+   - **确定性指标计算与统计分析**：
+     - 指标核心库：`geo_brand_metrics.py`、`evaluate_geo_vendor.py`
+     - 统计汇总脚本：`analyze_task1027_full320_objective.py`、`analyze_task1027_unified_10methods.py`、`analyze_task1027_5sources_validation.py`、`analyze_task1027_answer_len_and_source_trim.py`
+   - **单元测试**：`test_geo_brand_metrics.py`、`test_evaluate_geo_vendor.py`、`test_task1027*.py`
 
-当前完成度：
+2. **`artifacts/`（纳入 Git 版本控制的压缩完整原始结果）**
+   - [`artifacts/task1027/`](artifacts/task1027/)：存放 `task1027` 全部核心实验的 `.jsonl.zst` 压缩档（共 `32.4 MB`，含全部改写后网页 `optimized_target` 与 5 遍回答全文）及 `SHA256SUMS`。在仓库根目录运行 `./restore_task1027_results.sh` 即可一键解压还原并自动校验哈希。
+   - [`artifacts/results/`](artifacts/results/)：2026-09 阶段 Qwen 复现实验的 `.jsonl.zst` 归档（通过 `./restore_archived_results.sh` 还原）。
 
-| 数据集 | 结果 | 状态 |
-|---|---:|---|
-| 官方 GEO test | 1000/1000 | 完整，1000 ok |
-| B2B vendor | 105/105 | 完整，105 ok |
-| B2C vendor | 120/123 | 部分，未运行 dataset line 32、47、48 |
+3. **`experiments/task1027/`（实验分析报告、CSV 表格与本地运行目录）**
+   - `full_dataset_audit_v1/`：320 题 / 3,200 篇网页相关性与品牌实质性审计结果与靶点重选清单
+   - `full320_8methods_objective_v1/` & `full320_8methods_analysis_v1/`：原版 8 方法全量实验与根因分析报告
+   - `full320_our_new_methods_v1/`：2 种原创零造假方法 320 题全量实验
+   - `full320_unified_10methods_analysis_v1/`：10 种方法终极合并统计与中文报告
+   - `validation_5sources_vs_10sources_32q_v1/`：5 条 vs 10 条 Source 受控对比实验
+   - `validation_answer_len_and_source_trim_16q_v1/`：控制短回答长度 vs 截短低相关 Source 受控对比实验
+   - `archive_early_pilots/`：早期小样本探索阶段（Phase 1/2 及 32 题初探）归档记录
 
-关键入口：
+4. **`archive/2026_09_qwen_prompt_evolution/`（历史阶段归档）**
+   - 完整保留了 2026-09 阶段本地 vLLM Qwen 模型复现及 Quotations 提示词 `v1~v23` 演化的全部历史报告（`docs/`，含原 `CURRENT_GEO_EXPERIMENT_REPORT.md`）与脚本（`scripts/`）。
 
-- `run_original_prompt_experiment.sh`：统一启动入口；
-- `run_geo_split_model_parallel.py`：并发 runner、重试、缓存和评分；
-- `official_geo_prompt_profiles.py`：固定公开 prompts 与模型 profile；
-- `analyze_original_prompt_campaign.py`：汇总和 bootstrap；
-- `validate_geo_experiment.py`：独立结果验证。
+5. **`releases/`（本地离线外发包目录，已在 `.gitignore` 忽略）**
+   - 存放本地生成的便携式 `.zip` 汇报压缩包，不上传 GitHub。
 
-官方 1000 条结果中，Statistics 为 `+14.2%`、Quotations 为 `+11.2%`、Fluency
-为 `+6.3%`，均低于论文同名方法；Unique Words 为 `-8.6%`。专项审计确认 source
-替换和 metric 主流程工作正常，主要异常来自 optimizer 在 `656/1000` 条输出中加入了
-`Revised Source` 或策略解释等元文本。详见
-[`UNIQUE_WORDS_REVERSAL_ANALYSIS.md`](UNIQUE_WORDS_REVERSAL_ANALYSIS.md)。
+---
 
-## 2. Refined Prompt 实验
+## 三、 密钥安全保护规则
 
-[`refined_prompt.md`](refined_prompt.md) 为九种方法提供 query-aware、source-grounded
-约束，optimizer 和 answer model 都使用 `qwen3.6-27b`。官方固定前 50 条已完成，0 query
-error：Fluency `+13.3%`，Authoritative `+13.2%`，Quotations `+6.2%`。Quotations
-仍有 `33/50` no-op，说明事实约束消除了拒绝和大部分虚构，但未解决“安全地不修改”的问题。
-
-结果归档为
-`artifacts/results/official_geo_refined_qwen36_first50_diagnostics.jsonl.zst`，报告见
-[`OFFICIAL_GEO_REFINED_QWEN36_FIRST50_REPORT.md`](OFFICIAL_GEO_REFINED_QWEN36_FIRST50_REPORT.md)。
-
-## 3. Grounded Prompt 演化
-
-当前冻结版本是 [`evolved_prompt_v23.md`](evolved_prompt_v23.md)。它不再要求生成
-人工引语，而是识别 query-answerable evidence，并在不添加新事实的前提下重排 target
-source。v1-v23 的设计、筛选、失败案例和验证均保留在 `PROMPT_EVOLUTION_LOG.md` 及对应
-`EVOLVED_PROMPT_*.md` 报告中。
-
-v23 在 100 条已审计开发样本上达到 98.4% precision、90.0% recall、94.0% F1；fresh
-50 条仍有两个确定性约束失败且人工审计未完成。目前还没有 v23 的正式 answer/evaluation
-campaign，因此不能把筛选指标解释为最终 GEO exposure 提升。
-
-## 4. 历史 B2B/B2C vLLM 实验
-
-较早的单模型实验仍保留用于回归和结果格式参考：
-
-- `vllm_qwen36_b2b_vendor_simple_diagnostics.jsonl`；
-- `vllm_qwen36_b2c_vendor_simple_diagnostics.jsonl`；
-- `EXPERIMENT_RESULTS_GUIDE.md`；
-- `analyze_vllm_results.py`。
-
-B2C 快照现在是 160 个唯一 dataset line、122 个 ok、38 个 skipped，不再缺 line 2。
-当前 runner 已去掉历史上的 source `[:5000]` 字符截断；旧结果的配置和解释以各自报告为准。
-
-## 5. 结果与版本控制
-
-未压缩 JSONL 通常很大，默认通过 `.gitignore` 留在本地。六组用于复核主报告的完整结果
-以 `.jsonl.zst` 形式提交到 `artifacts/results/`；运行 `./restore_archived_results.sh`
-可以恢复到仓库根目录并自动校验 SHA-256。中间 prompt 筛选 JSONL 没有删除，只是不纳入
-Git 历史；相应代码和 Markdown 报告均已保留。
-
-## 6. 后续工作
-
-1. 如需补齐原始 B2C campaign，只重跑 line 32、47、48，并重新生成总报告和 checksum。
-2. 对 v23 fresh 50 做人工审计，修复两个确定性约束失败后冻结新版本。
-3. 只有通过 held-out 审计后，再运行 v23 answer/evaluation campaign，并与原始
-   Quotations 进行相同 query、相同 answer model 的配对比较。
+所有本地模型网关配置文件（`task1027/llm_service*.md`）均已在 `.gitignore` 中使用通配符严格屏蔽，永不纳入 Git 提交。新环境中只需参照代码中的 `ServiceClient` 格式在本地自建 `task1027/llm_service_opencode.md` 即可运行。
