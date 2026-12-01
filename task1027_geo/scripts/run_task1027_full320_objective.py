@@ -137,7 +137,7 @@ from run_official_geo_qwen_reproduction import (
 )
 from task1027_prepare import GROUPS, canonical_id, digest
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_8_METHODS = [m for m in PAPER_METHOD_NAMES if m != "more_quotes_mine"]
 

@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 
-ROOT = Path("/home/wyc/work/GEO")
+ROOT = Path(__file__).resolve().parents[2]
 RUN_DIR = ROOT / "experiments/task1027/full320_8methods_objective_v1"
 OUT_DIR = ROOT / "experiments/task1027/full320_8methods_analysis_v1"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

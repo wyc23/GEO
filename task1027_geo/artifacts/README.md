@@ -1,11 +1,11 @@
 # Versioned `task1027` Experiment Results (`artifacts/task1027/`)
 
-This directory stores Zstandard-compressed (`.jsonl.zst`) complete raw experiment outputs (including every `optimized_target` webpage rewrite, all 5 sampled answers per condition, and deterministic metric evaluations) needed to reproduce [`TASK1027_FINAL_REPORT_CN.md`](../../TASK1027_FINAL_REPORT_CN.md).
+This directory stores Zstandard-compressed (`.jsonl.zst`) complete raw experiment outputs (including every `optimized_target` webpage rewrite, all 5 sampled answers per condition, and deterministic metric evaluations) needed to reproduce [`TASK1027_FINAL_REPORT_CN.md`](../FINAL_REPORT_CN.md).
 
 Run from repository root to restore all files to their exact `experiments/task1027/...` paths and verify SHA-256 checksums:
 
 ```bash
-./restore_task1027_results.sh
+./task1027_geo/restore_results.sh
 ```
 
 | Archive | Restored Path | Rows | Compressed Size | Uncompressed SHA-256 | Description |

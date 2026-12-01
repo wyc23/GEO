@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$PKG_DIR/.." && pwd)"
 cd "$ROOT_DIR"
 
 declare -A RESTORE_MAP=(
@@ -18,7 +19,7 @@ declare -A RESTORE_MAP=(
 for zname in "${!RESTORE_MAP[@]}"; do
   dst="${RESTORE_MAP[$zname]}"
   mkdir -p "$(dirname "$dst")"
-  zstd --decompress --force "artifacts/task1027/$zname" -o "$dst"
+  zstd --decompress --force "$PKG_DIR/artifacts/$zname" -o "$dst"
 done
 
-sha256sum --check artifacts/task1027/SHA256SUMS
+sha256sum --check "$PKG_DIR/artifacts/SHA256SUMS"

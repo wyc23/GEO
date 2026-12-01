@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ROOT = Path("/home/wyc/work/GEO")
+ROOT = Path(__file__).resolve().parents[2]
 RUN_DIR = ROOT / "experiments/task1027/full320_our_new_methods_v1"
 STATUS_FILE = RUN_DIR / "status.json"
 WATCHDOG_LOG = RUN_DIR / "failover_watchdog.log"
@@ -100,7 +100,7 @@ def main():
                 cmd = [
                     sys.executable,
                     "-u",
-                    str(ROOT / "run_task1027_full320_new_methods.py"),
+                    str(Path(__file__).resolve().parent / "run_task1027_full320_new_methods.py"),
                     "--service",
                     "task1027/llm_service_opencode.md",
                     "--workers",

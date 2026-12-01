@@ -4,9 +4,9 @@
 
 This repository evaluates **8 original GEO methods** alongside **2 novel query-free, zero-hallucination GEO methods** (`our_blind_entity_struct_v1` & `our_brand_fact_anchor_v1`) across **320 real-world commercial queries** (`160` B2B + `160` B2C, `3,200` full-length webpages) and **5 deterministic objective metrics** (`WC`, `PC`, `PAWC`, `Brand Mention`, `Same-Sentence Joint Citation`), plus 3 controlled mechanism validation experiments (`5 vs 10 sources`, `concise ~109-word answers`, and `trimming low-relevance distractor sources`).
 
-- **Self-Contained Final Report (Formulas + Prompts + Full 320-Query Tables + 3 Controlled Validations)**: [`TASK1027_FINAL_REPORT_CN.md`](TASK1027_FINAL_REPORT_CN.md)
-- **Project Overview & Directory Guide**: [`HANDOFF.md`](HANDOFF.md)
-- **Versioned `task1027` Compressed Results (`32.4 MB` `.jsonl.zst` + SHA-256)**: [`artifacts/task1027/README.md`](artifacts/task1027/README.md) (restore via `./restore_task1027_results.sh`)
+- **Current Campaign Hub (`task1027_geo/`)**: [`task1027_geo/README.md`](task1027_geo/README.md) — unified directory containing all scripts, unit tests, compressed raw results, and reports for this round.
+- **Self-Contained Final Report (Formulas + Prompts + Full 320-Query Tables + 3 Controlled Validations)**: [`task1027_geo/FINAL_REPORT_CN.md`](task1027_geo/FINAL_REPORT_CN.md)
+- **Versioned `task1027` Compressed Results (`32.4 MB` `.jsonl.zst` + SHA-256)**: [`task1027_geo/artifacts/README.md`](task1027_geo/artifacts/README.md) (restore via `./task1027_geo/restore_results.sh`)
 - **Archived Sep 2026 Qwen Split-Model & Prompt-Evolution Experiments**: [`archive/2026_09_qwen_prompt_evolution/`](archive/2026_09_qwen_prompt_evolution/) and [`artifacts/results/README.md`](artifacts/results/README.md)
 
 <div class="badge-container">

@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 PRIOR = ('experiments/task1027/targets_pilot16.jsonl',
          'experiments/task1027/pilot_results.jsonl',
          'experiments/task1027/phase2/pilot_results.jsonl',

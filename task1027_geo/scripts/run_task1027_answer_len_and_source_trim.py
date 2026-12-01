@@ -25,7 +25,7 @@ from run_task1027_full320_objective import (
 )
 from task1027_prepare import canonical_id
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 SHORT_ANSWER_SUFFIX = (
     "\nIMPORTANT LENGTH CONSTRAINT: Keep the entire answer strictly concise — between 90 and 130 words "

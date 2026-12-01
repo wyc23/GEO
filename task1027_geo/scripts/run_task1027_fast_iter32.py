@@ -40,7 +40,7 @@ from run_task1027_full320_objective import (
 )
 from task1027_prepare import canonical_id, digest
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 # ==============================================================================
 # 1. Fixed Fenced Legacy Templates & Two Novel Query-Free GEO Methods

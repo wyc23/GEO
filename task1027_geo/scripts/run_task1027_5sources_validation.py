@@ -28,7 +28,7 @@ from run_task1027_full320_objective import (
 )
 from task1027_prepare import canonical_id, digest
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 # 16 representative queries stratified across all 8 (segment × journey_stage) cells & quality tiers (5 Tier1, 7 Tier2, 4 Tier3/4)
 # matching the full 320-query baseline & 8-method delta vector!

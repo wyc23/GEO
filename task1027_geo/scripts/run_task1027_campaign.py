@@ -20,7 +20,7 @@ from run_task1027_pilot import REVIEW, check_review, json_call
 from task1027_prepare import GROUPS, canonical_id, digest
 from run_official_geo_qwen_reproduction import PAPER_METHOD_NAMES
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 CODE_FILES = ('run_task1027_campaign.py', 'run_task1027_pilot.py', 'geo_llm_service.py',
               'geo_brand_metrics.py', 'geo_vendor_rubrics.py', 'evaluate_geo_vendor.py',
               'task1027_prepare.py', 'run_official_geo_qwen_reproduction.py',
@@ -89,7 +89,7 @@ def complete_query(rows, manifest, methods, completions):
 
 def worker_command(run_dir, manifest, args):
     job = run_dir / 'queries' / manifest['query_id'].replace(':', '_')
-    return [sys.executable, '-u', str(ROOT / 'run_task1027_pilot.py'), '--mode', 'run',
+    return [sys.executable, '-u', str(Path(__file__).resolve().parent / 'run_task1027_pilot.py'), '--mode', 'run',
             '--root', str(ROOT / 'task1027'), '--output-dir', str(job),
             '--manifest', str(run_dir / 'targets_frozen.jsonl'),
             '--reviews', str(run_dir / 'target_reviews_frozen.jsonl'),
@@ -196,7 +196,7 @@ def main():
     selected = []; active = {}; attempts = collections.Counter()
     config_path = run_dir / 'campaign.json'
     try:
-        fingerprints = {f: digest((ROOT / f).read_bytes()) for f in CODE_FILES}
+        fingerprints = {f: digest((Path(__file__).resolve().parent / f).read_bytes()) for f in CODE_FILES}
         input_paths = [ROOT/'task1027'/f'geo_bench_like_{s}.jsonl' for s in ('b2b', 'b2c')]
         auxiliary_paths = [ROOT/'experiments/task1027'/f for f in ('targets_all.jsonl', 'targets_pilot16.jsonl', 'target_reviews.jsonl')]
         auxiliary_paths += [ROOT/'experiments/task1027/phase2/target_decisions_v1.jsonl', ROOT/'task1027/prompt_classifier.md']

@@ -27,7 +27,7 @@ from official_geo_prompt_profiles import (
 )
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_COMMIT = "c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888"
 PAPER_METHOD_NAMES = [
     "fluent_gpt",

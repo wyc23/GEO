@@ -9,7 +9,7 @@ import numpy as np
 from run_task1027_5sources_validation import REPRESENTATIVE_32_QIDS
 from run_task1027_fast_iter32 import paired_bootstrap_ci
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 DIR_5SRC = ROOT / "experiments/task1027/validation_5sources_vs_10sources_32q_v1"
 LEGACY_10SRC = ROOT / "experiments/task1027/full320_8methods_objective_v1/results.jsonl"
 NOVEL_10SRC = ROOT / "experiments/task1027/full320_our_new_methods_v1/results.jsonl"

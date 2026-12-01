@@ -13,7 +13,7 @@ import numpy as np
 from run_task1027_5sources_validation import REPRESENTATIVE_16_QIDS
 from run_task1027_fast_iter32 import paired_bootstrap_ci
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 BASE_VAL_DIR = ROOT / "experiments/task1027/validation_answer_len_and_source_trim_16q_v1"
 DIR_SHORT_ANS = BASE_VAL_DIR / "short_answer_120w"
 DIR_TRIM_SRC = BASE_VAL_DIR / "trim_lowrel_sources"
