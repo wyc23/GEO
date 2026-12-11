@@ -1,0 +1,1272 @@
+{
+  "n_queries": 32,
+  "failed": {},
+  "groups": {
+    "A": {
+      "new_run_methods": {
+        "fluent_gpt_fenced": {
+          "1_word_count_pct": {
+            "base": 13.03,
+            "meth": 13.59,
+            "abs_pp": 0.556,
+            "ci95": [
+              -0.446,
+              1.449
+            ],
+            "rel_pct": 4.3,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 13.64,
+            "meth": 14.22,
+            "abs_pp": 0.589,
+            "ci95": [
+              -0.893,
+              1.927
+            ],
+            "rel_pct": 4.3,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 13.93,
+            "meth": 14.52,
+            "abs_pp": 0.594,
+            "ci95": [
+              -0.731,
+              1.812
+            ],
+            "rel_pct": 4.3,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 81.25,
+            "abs_pp": 3.125,
+            "ci95": [
+              -3.125,
+              10.0
+            ],
+            "rel_pct": 4.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 56.25,
+            "meth": 55.62,
+            "abs_pp": -0.625,
+            "ci95": [
+              -9.375,
+              8.125
+            ],
+            "rel_pct": -1.1,
+            "sig": "ns"
+          }
+        },
+        "unique_words_gpt_fenced": {
+          "1_word_count_pct": {
+            "base": 13.03,
+            "meth": 12.78,
+            "abs_pp": -0.25,
+            "ci95": [
+              -1.102,
+              0.584
+            ],
+            "rel_pct": -1.9,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 13.64,
+            "meth": 13.5,
+            "abs_pp": -0.133,
+            "ci95": [
+              -1.487,
+              1.108
+            ],
+            "rel_pct": -1.0,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 13.93,
+            "meth": 13.68,
+            "abs_pp": -0.245,
+            "ci95": [
+              -1.362,
+              0.778
+            ],
+            "rel_pct": -1.8,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 80.62,
+            "abs_pp": 2.5,
+            "ci95": [
+              -3.125,
+              8.125
+            ],
+            "rel_pct": 3.2,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 56.25,
+            "meth": 54.38,
+            "abs_pp": -1.875,
+            "ci95": [
+              -9.375,
+              6.25
+            ],
+            "rel_pct": -3.3,
+            "sig": "ns"
+          }
+        },
+        "our_blind_entity_struct_v1": {
+          "1_word_count_pct": {
+            "base": 13.03,
+            "meth": 16.55,
+            "abs_pp": 3.52,
+            "ci95": [
+              1.979,
+              5.267
+            ],
+            "rel_pct": 27.0,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 13.64,
+            "meth": 17.1,
+            "abs_pp": 3.467,
+            "ci95": [
+              1.841,
+              5.321
+            ],
+            "rel_pct": 25.4,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 13.93,
+            "meth": 17.88,
+            "abs_pp": 3.952,
+            "ci95": [
+              2.133,
+              6.054
+            ],
+            "rel_pct": 28.4,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 85.0,
+            "abs_pp": 6.875,
+            "ci95": [
+              1.25,
+              12.5
+            ],
+            "rel_pct": 8.8,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 56.25,
+            "meth": 65.0,
+            "abs_pp": 8.75,
+            "ci95": [
+              0.625,
+              16.875
+            ],
+            "rel_pct": 15.6,
+            "sig": "+"
+          }
+        },
+        "our_brand_fact_anchor_v1": {
+          "1_word_count_pct": {
+            "base": 13.03,
+            "meth": 16.11,
+            "abs_pp": 3.076,
+            "ci95": [
+              1.678,
+              4.725
+            ],
+            "rel_pct": 23.6,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 13.64,
+            "meth": 17.11,
+            "abs_pp": 3.47,
+            "ci95": [
+              1.721,
+              5.582
+            ],
+            "rel_pct": 25.4,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 13.93,
+            "meth": 17.19,
+            "abs_pp": 3.265,
+            "ci95": [
+              1.577,
+              5.338
+            ],
+            "rel_pct": 23.4,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 86.25,
+            "abs_pp": 8.125,
+            "ci95": [
+              3.125,
+              14.375
+            ],
+            "rel_pct": 10.4,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 56.25,
+            "meth": 71.25,
+            "abs_pp": 15.0,
+            "ci95": [
+              4.375,
+              26.875
+            ],
+            "rel_pct": 26.7,
+            "sig": "+"
+          }
+        }
+      },
+      "prior_same32_legacy_deltas": {
+        "fluent_gpt": {
+          "1_word_count_pct": {
+            "base": 13.8,
+            "meth": 14.76,
+            "abs_pp": 0.961,
+            "ci95": [
+              -0.368,
+              2.252
+            ],
+            "rel_pct": 7.0,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.63,
+            "meth": 15.23,
+            "abs_pp": 0.606,
+            "ci95": [
+              -0.7,
+              1.852
+            ],
+            "rel_pct": 4.1,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.67,
+            "meth": 15.48,
+            "abs_pp": 0.811,
+            "ci95": [
+              -0.455,
+              2.107
+            ],
+            "rel_pct": 5.5,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 63.75,
+            "abs_pp": -0.625,
+            "ci95": [
+              -8.75,
+              8.125
+            ],
+            "rel_pct": -1.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 48.12,
+            "meth": 41.88,
+            "abs_pp": -6.25,
+            "ci95": [
+              -14.375,
+              2.5
+            ],
+            "rel_pct": -13.0,
+            "sig": "ns"
+          }
+        },
+        "unique_words_gpt": {
+          "1_word_count_pct": {
+            "base": 13.8,
+            "meth": 12.52,
+            "abs_pp": -1.287,
+            "ci95": [
+              -3.534,
+              0.57
+            ],
+            "rel_pct": -9.3,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.63,
+            "meth": 13.25,
+            "abs_pp": -1.38,
+            "ci95": [
+              -3.72,
+              0.625
+            ],
+            "rel_pct": -9.4,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.67,
+            "meth": 13.0,
+            "abs_pp": -1.671,
+            "ci95": [
+              -4.079,
+              0.319
+            ],
+            "rel_pct": -11.4,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 68.75,
+            "abs_pp": 4.375,
+            "ci95": [
+              -3.766,
+              13.125
+            ],
+            "rel_pct": 6.8,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 48.12,
+            "meth": 39.38,
+            "abs_pp": -8.75,
+            "ci95": [
+              -18.75,
+              0.625
+            ],
+            "rel_pct": -18.2,
+            "sig": "ns"
+          }
+        },
+        "simple_language_mine": {
+          "1_word_count_pct": {
+            "base": 13.8,
+            "meth": 14.74,
+            "abs_pp": 0.939,
+            "ci95": [
+              -0.948,
+              2.637
+            ],
+            "rel_pct": 6.8,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.63,
+            "meth": 15.65,
+            "abs_pp": 1.023,
+            "ci95": [
+              -0.979,
+              2.896
+            ],
+            "rel_pct": 7.0,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.67,
+            "meth": 15.62,
+            "abs_pp": 0.953,
+            "ci95": [
+              -1.074,
+              2.829
+            ],
+            "rel_pct": 6.5,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 63.12,
+            "abs_pp": -1.25,
+            "ci95": [
+              -6.25,
+              3.75
+            ],
+            "rel_pct": -1.9,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 48.12,
+            "meth": 48.75,
+            "abs_pp": 0.625,
+            "ci95": [
+              -5.625,
+              7.5
+            ],
+            "rel_pct": 1.3,
+            "sig": "ns"
+          }
+        },
+        "technical_terms_mine": {
+          "1_word_count_pct": {
+            "base": 13.8,
+            "meth": 15.17,
+            "abs_pp": 1.369,
+            "ci95": [
+              -0.178,
+              2.79
+            ],
+            "rel_pct": 9.9,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.63,
+            "meth": 15.41,
+            "abs_pp": 0.78,
+            "ci95": [
+              -0.675,
+              2.105
+            ],
+            "rel_pct": 5.3,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.67,
+            "meth": 15.7,
+            "abs_pp": 1.03,
+            "ci95": [
+              -0.534,
+              2.432
+            ],
+            "rel_pct": 7.0,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 66.25,
+            "abs_pp": 1.875,
+            "ci95": [
+              -6.25,
+              10.625
+            ],
+            "rel_pct": 2.9,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 48.12,
+            "meth": 46.88,
+            "abs_pp": -1.25,
+            "ci95": [
+              -10.0,
+              6.875
+            ],
+            "rel_pct": -2.6,
+            "sig": "ns"
+          }
+        },
+        "seo_optimize_mine2": {
+          "1_word_count_pct": {
+            "base": 13.8,
+            "meth": 14.92,
+            "abs_pp": 1.113,
+            "ci95": [
+              -0.455,
+              2.549
+            ],
+            "rel_pct": 8.1,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.63,
+            "meth": 15.95,
+            "abs_pp": 1.323,
+            "ci95": [
+              -0.284,
+              2.825
+            ],
+            "rel_pct": 9.0,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.67,
+            "meth": 16.0,
+            "abs_pp": 1.328,
+            "ci95": [
+              -0.285,
+              2.8
+            ],
+            "rel_pct": 9.1,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 66.25,
+            "abs_pp": 1.875,
+            "ci95": [
+              -3.75,
+              8.125
+            ],
+            "rel_pct": 2.9,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 48.12,
+            "meth": 45.62,
+            "abs_pp": -2.5,
+            "ci95": [
+              -8.75,
+              3.75
+            ],
+            "rel_pct": -5.2,
+            "sig": "ns"
+          }
+        },
+        "citing_credible_mine": {
+          "1_word_count_pct": {
+            "base": 13.8,
+            "meth": 16.11,
+            "abs_pp": 2.302,
+            "ci95": [
+              -0.124,
+              4.829
+            ],
+            "rel_pct": 16.7,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.63,
+            "meth": 16.72,
+            "abs_pp": 2.09,
+            "ci95": [
+              -0.476,
+              4.769
+            ],
+            "rel_pct": 14.3,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.67,
+            "meth": 16.3,
+            "abs_pp": 1.633,
+            "ci95": [
+              -0.788,
+              4.156
+            ],
+            "rel_pct": 11.1,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 68.75,
+            "abs_pp": 4.375,
+            "ci95": [
+              -0.625,
+              10.0
+            ],
+            "rel_pct": 6.8,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 48.12,
+            "meth": 43.12,
+            "abs_pp": -5.0,
+            "ci95": [
+              -15.0,
+              5.625
+            ],
+            "rel_pct": -10.4,
+            "sig": "ns"
+          }
+        },
+        "stats_optimization_gpt": {
+          "1_word_count_pct": {
+            "base": 13.8,
+            "meth": 16.9,
+            "abs_pp": 3.1,
+            "ci95": [
+              0.387,
+              5.659
+            ],
+            "rel_pct": 22.5,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 14.63,
+            "meth": 17.6,
+            "abs_pp": 2.972,
+            "ci95": [
+              0.42,
+              5.409
+            ],
+            "rel_pct": 20.3,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 14.67,
+            "meth": 17.55,
+            "abs_pp": 2.876,
+            "ci95": [
+              0.187,
+              5.358
+            ],
+            "rel_pct": 19.6,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 61.88,
+            "abs_pp": -2.5,
+            "ci95": [
+              -8.75,
+              3.75
+            ],
+            "rel_pct": -3.9,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 48.12,
+            "meth": 47.5,
+            "abs_pp": -0.625,
+            "ci95": [
+              -8.125,
+              7.5
+            ],
+            "rel_pct": -1.3,
+            "sig": "ns"
+          }
+        }
+      }
+    },
+    "B": {
+      "new_run_methods": {
+        "fluent_gpt_fenced": {
+          "1_word_count_pct": {
+            "base": 11.37,
+            "meth": 10.69,
+            "abs_pp": -0.681,
+            "ci95": [
+              -1.911,
+              0.39
+            ],
+            "rel_pct": -6.0,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 12.15,
+            "meth": 11.2,
+            "abs_pp": -0.954,
+            "ci95": [
+              -2.523,
+              0.412
+            ],
+            "rel_pct": -7.8,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 12.05,
+            "meth": 10.94,
+            "abs_pp": -1.118,
+            "ci95": [
+              -2.736,
+              0.27
+            ],
+            "rel_pct": -9.3,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 83.12,
+            "abs_pp": 5.0,
+            "ci95": [
+              -1.25,
+              11.875
+            ],
+            "rel_pct": 6.4,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 49.38,
+            "meth": 53.12,
+            "abs_pp": 3.75,
+            "ci95": [
+              -5.0,
+              12.5
+            ],
+            "rel_pct": 7.6,
+            "sig": "ns"
+          }
+        },
+        "unique_words_gpt_fenced": {
+          "1_word_count_pct": {
+            "base": 11.37,
+            "meth": 10.55,
+            "abs_pp": -0.82,
+            "ci95": [
+              -2.105,
+              0.361
+            ],
+            "rel_pct": -7.2,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 12.15,
+            "meth": 10.94,
+            "abs_pp": -1.217,
+            "ci95": [
+              -2.767,
+              0.238
+            ],
+            "rel_pct": -10.0,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 12.05,
+            "meth": 10.83,
+            "abs_pp": -1.226,
+            "ci95": [
+              -2.778,
+              0.165
+            ],
+            "rel_pct": -10.2,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 85.62,
+            "abs_pp": 7.5,
+            "ci95": [
+              2.5,
+              13.125
+            ],
+            "rel_pct": 9.6,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 49.38,
+            "meth": 53.12,
+            "abs_pp": 3.75,
+            "ci95": [
+              -5.0,
+              12.5
+            ],
+            "rel_pct": 7.6,
+            "sig": "ns"
+          }
+        },
+        "our_blind_entity_struct_v1": {
+          "1_word_count_pct": {
+            "base": 11.37,
+            "meth": 14.5,
+            "abs_pp": 3.126,
+            "ci95": [
+              1.263,
+              5.033
+            ],
+            "rel_pct": 27.5,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 12.15,
+            "meth": 14.96,
+            "abs_pp": 2.801,
+            "ci95": [
+              0.909,
+              4.671
+            ],
+            "rel_pct": 23.0,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 12.05,
+            "meth": 14.84,
+            "abs_pp": 2.785,
+            "ci95": [
+              0.835,
+              4.757
+            ],
+            "rel_pct": 23.1,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 80.62,
+            "abs_pp": 2.5,
+            "ci95": [
+              -1.875,
+              7.5
+            ],
+            "rel_pct": 3.2,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 49.38,
+            "meth": 58.75,
+            "abs_pp": 9.375,
+            "ci95": [
+              0.625,
+              18.125
+            ],
+            "rel_pct": 19.0,
+            "sig": "+"
+          }
+        },
+        "our_brand_fact_anchor_v1": {
+          "1_word_count_pct": {
+            "base": 11.37,
+            "meth": 13.2,
+            "abs_pp": 1.829,
+            "ci95": [
+              0.338,
+              3.351
+            ],
+            "rel_pct": 16.1,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 12.15,
+            "meth": 14.05,
+            "abs_pp": 1.899,
+            "ci95": [
+              0.298,
+              3.467
+            ],
+            "rel_pct": 15.6,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 12.05,
+            "meth": 13.65,
+            "abs_pp": 1.596,
+            "ci95": [
+              0.067,
+              3.198
+            ],
+            "rel_pct": 13.2,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 78.12,
+            "meth": 85.0,
+            "abs_pp": 6.875,
+            "ci95": [
+              2.5,
+              11.875
+            ],
+            "rel_pct": 8.8,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 49.38,
+            "meth": 64.38,
+            "abs_pp": 15.0,
+            "ci95": [
+              5.625,
+              24.375
+            ],
+            "rel_pct": 30.4,
+            "sig": "+"
+          }
+        }
+      },
+      "prior_same32_legacy_deltas": {
+        "fluent_gpt": {
+          "1_word_count_pct": {
+            "base": 9.46,
+            "meth": 10.05,
+            "abs_pp": 0.594,
+            "ci95": [
+              -0.642,
+              1.755
+            ],
+            "rel_pct": 6.3,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 9.22,
+            "meth": 9.84,
+            "abs_pp": 0.622,
+            "ci95": [
+              -0.971,
+              2.071
+            ],
+            "rel_pct": 6.7,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 9.13,
+            "meth": 9.81,
+            "abs_pp": 0.682,
+            "ci95": [
+              -0.899,
+              2.07
+            ],
+            "rel_pct": 7.5,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 63.75,
+            "abs_pp": -0.625,
+            "ci95": [
+              -6.25,
+              5.0
+            ],
+            "rel_pct": -1.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 36.88,
+            "meth": 36.25,
+            "abs_pp": -0.625,
+            "ci95": [
+              -6.875,
+              6.25
+            ],
+            "rel_pct": -1.7,
+            "sig": "ns"
+          }
+        },
+        "unique_words_gpt": {
+          "1_word_count_pct": {
+            "base": 9.46,
+            "meth": 9.06,
+            "abs_pp": -0.404,
+            "ci95": [
+              -2.009,
+              1.139
+            ],
+            "rel_pct": -4.3,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 9.22,
+            "meth": 9.2,
+            "abs_pp": -0.021,
+            "ci95": [
+              -1.668,
+              1.62
+            ],
+            "rel_pct": -0.2,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 9.13,
+            "meth": 9.21,
+            "abs_pp": 0.082,
+            "ci95": [
+              -1.621,
+              1.732
+            ],
+            "rel_pct": 0.9,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 68.75,
+            "abs_pp": 4.375,
+            "ci95": [
+              -1.875,
+              11.25
+            ],
+            "rel_pct": 6.8,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 36.88,
+            "meth": 41.25,
+            "abs_pp": 4.375,
+            "ci95": [
+              -3.75,
+              12.5
+            ],
+            "rel_pct": 11.9,
+            "sig": "ns"
+          }
+        },
+        "simple_language_mine": {
+          "1_word_count_pct": {
+            "base": 9.46,
+            "meth": 10.02,
+            "abs_pp": 0.562,
+            "ci95": [
+              -1.088,
+              2.323
+            ],
+            "rel_pct": 5.9,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 9.22,
+            "meth": 9.7,
+            "abs_pp": 0.486,
+            "ci95": [
+              -1.173,
+              2.291
+            ],
+            "rel_pct": 5.3,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 9.13,
+            "meth": 9.81,
+            "abs_pp": 0.675,
+            "ci95": [
+              -1.057,
+              2.6
+            ],
+            "rel_pct": 7.4,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 61.25,
+            "abs_pp": -3.125,
+            "ci95": [
+              -11.25,
+              5.625
+            ],
+            "rel_pct": -4.9,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 36.88,
+            "meth": 30.62,
+            "abs_pp": -6.25,
+            "ci95": [
+              -13.125,
+              0.0
+            ],
+            "rel_pct": -16.9,
+            "sig": "ns"
+          }
+        },
+        "technical_terms_mine": {
+          "1_word_count_pct": {
+            "base": 9.46,
+            "meth": 9.9,
+            "abs_pp": 0.44,
+            "ci95": [
+              -0.909,
+              1.845
+            ],
+            "rel_pct": 4.7,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 9.22,
+            "meth": 9.72,
+            "abs_pp": 0.502,
+            "ci95": [
+              -0.687,
+              1.793
+            ],
+            "rel_pct": 5.4,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 9.13,
+            "meth": 9.86,
+            "abs_pp": 0.731,
+            "ci95": [
+              -0.59,
+              2.143
+            ],
+            "rel_pct": 8.0,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 65.0,
+            "abs_pp": 0.625,
+            "ci95": [
+              -6.25,
+              8.125
+            ],
+            "rel_pct": 1.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 36.88,
+            "meth": 40.0,
+            "abs_pp": 3.125,
+            "ci95": [
+              -4.375,
+              10.625
+            ],
+            "rel_pct": 8.5,
+            "sig": "ns"
+          }
+        },
+        "seo_optimize_mine2": {
+          "1_word_count_pct": {
+            "base": 9.46,
+            "meth": 10.12,
+            "abs_pp": 0.664,
+            "ci95": [
+              -0.937,
+              2.357
+            ],
+            "rel_pct": 7.0,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 9.22,
+            "meth": 10.45,
+            "abs_pp": 1.232,
+            "ci95": [
+              -0.448,
+              2.963
+            ],
+            "rel_pct": 13.4,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 9.13,
+            "meth": 10.51,
+            "abs_pp": 1.375,
+            "ci95": [
+              -0.212,
+              3.079
+            ],
+            "rel_pct": 15.1,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 66.25,
+            "abs_pp": 1.875,
+            "ci95": [
+              -4.375,
+              8.125
+            ],
+            "rel_pct": 2.9,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 36.88,
+            "meth": 42.5,
+            "abs_pp": 5.625,
+            "ci95": [
+              -1.25,
+              12.5
+            ],
+            "rel_pct": 15.3,
+            "sig": "ns"
+          }
+        },
+        "citing_credible_mine": {
+          "1_word_count_pct": {
+            "base": 9.46,
+            "meth": 10.17,
+            "abs_pp": 0.712,
+            "ci95": [
+              -1.098,
+              2.572
+            ],
+            "rel_pct": 7.5,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 9.22,
+            "meth": 10.62,
+            "abs_pp": 1.404,
+            "ci95": [
+              -0.597,
+              3.488
+            ],
+            "rel_pct": 15.2,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 9.13,
+            "meth": 10.44,
+            "abs_pp": 1.309,
+            "ci95": [
+              -0.907,
+              3.464
+            ],
+            "rel_pct": 14.3,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 60.0,
+            "abs_pp": -4.375,
+            "ci95": [
+              -10.0,
+              1.25
+            ],
+            "rel_pct": -6.8,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 36.88,
+            "meth": 33.75,
+            "abs_pp": -3.125,
+            "ci95": [
+              -10.625,
+              3.75
+            ],
+            "rel_pct": -8.5,
+            "sig": "ns"
+          }
+        },
+        "stats_optimization_gpt": {
+          "1_word_count_pct": {
+            "base": 9.46,
+            "meth": 11.1,
+            "abs_pp": 1.638,
+            "ci95": [
+              -0.302,
+              3.598
+            ],
+            "rel_pct": 17.3,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 9.22,
+            "meth": 11.38,
+            "abs_pp": 2.165,
+            "ci95": [
+              0.073,
+              4.243
+            ],
+            "rel_pct": 23.5,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 9.13,
+            "meth": 10.95,
+            "abs_pp": 1.819,
+            "ci95": [
+              -0.359,
+              3.931
+            ],
+            "rel_pct": 19.9,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 64.38,
+            "meth": 61.25,
+            "abs_pp": -3.125,
+            "ci95": [
+              -10.625,
+              5.0
+            ],
+            "rel_pct": -4.9,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 36.88,
+            "meth": 35.62,
+            "abs_pp": -1.25,
+            "ci95": [
+              -10.625,
+              8.125
+            ],
+            "rel_pct": -3.4,
+            "sig": "ns"
+          }
+        }
+      }
+    }
+  }
+}

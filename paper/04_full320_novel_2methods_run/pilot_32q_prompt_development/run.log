@@ -1,0 +1,423 @@
+[2026-11-24T22:16:17+08:00] Launching 32-query fast iteration (3 workers, max_inflight=3)...
+[2026-11-24T22:18:36+08:00]   step-done B2B:33 A our_blind_entity_struct_v1 (PAWC=40.1%, Joint=80%)
+[2026-11-24T22:19:25+08:00]   step-done B2B:145 A our_blind_entity_struct_v1 (PAWC=17.9%, Joint=100%)
+[2026-11-24T22:19:59+08:00]   step-done B2B:65 A our_brand_fact_anchor_v1 (PAWC=18.9%, Joint=80%)
+[2026-11-24T22:19:59+08:00]   step-done B2B:65 B baseline (PAWC=20.4%, Joint=100%)
+[2026-11-24T22:22:07+08:00]   step-done B2B:33 A our_brand_fact_anchor_v1 (PAWC=40.8%, Joint=100%)
+[2026-11-24T22:22:07+08:00]   step-done B2B:33 B baseline (PAWC=20.1%, Joint=20%)
+[2026-11-24T22:23:46+08:00]   step-done B2B:65 B fluent_gpt_fenced (PAWC=19.3%, Joint=80%)
+[2026-11-24T22:24:26+08:00]   step-done B2B:145 A our_brand_fact_anchor_v1 (PAWC=10.2%, Joint=100%)
+[2026-11-24T22:24:27+08:00]   step-done B2B:145 B baseline (PAWC=0.0%, Joint=0%)
+[2026-11-24T22:25:57+08:00]   step-done B2B:33 B fluent_gpt_fenced (PAWC=1.6%, Joint=0%)
+[2026-11-24T22:26:37+08:00]   step-done B2B:65 B unique_words_gpt_fenced (PAWC=25.1%, Joint=100%)
+[2026-11-24T22:28:14+08:00]   step-done B2B:33 B unique_words_gpt_fenced (PAWC=7.3%, Joint=20%)
+[2026-11-24T22:28:59+08:00]   step-done B2B:145 B fluent_gpt_fenced (PAWC=0.0%, Joint=0%)
+[2026-11-24T22:29:09+08:00]   step-done B2B:65 B our_blind_entity_struct_v1 (PAWC=27.0%, Joint=100%)
+[2026-11-24T22:31:55+08:00]   step-done B2B:33 B our_blind_entity_struct_v1 (PAWC=30.8%, Joint=60%)
+[2026-11-24T22:32:33+08:00]   step-done B2B:65 B our_brand_fact_anchor_v1 (PAWC=27.8%, Joint=100%)
+[2026-11-24T22:32:33+08:00] (1/32) DONE B2B:65
+[2026-11-24T22:33:08+08:00]   step-done B2B:145 B unique_words_gpt_fenced (PAWC=0.0%, Joint=0%)
+[2026-11-24T22:36:11+08:00]   step-done B2B:113 A our_brand_fact_anchor_v1 (PAWC=7.8%, Joint=20%)
+[2026-11-24T22:36:11+08:00]   step-done B2B:113 B baseline (PAWC=2.7%, Joint=60%)
+[2026-11-24T22:36:44+08:00]   step-done B2B:145 B our_blind_entity_struct_v1 (PAWC=4.6%, Joint=40%)
+[2026-11-24T22:36:55+08:00]   step-done B2B:33 B our_brand_fact_anchor_v1 (PAWC=27.2%, Joint=80%)
+[2026-11-24T22:36:55+08:00] (2/32) DONE B2B:33
+[2026-11-24T22:39:05+08:00]   step-done B2B:113 B fluent_gpt_fenced (PAWC=2.2%, Joint=100%)
+[2026-11-24T22:39:13+08:00]   step-done B2B:119 A our_blind_entity_struct_v1 (PAWC=14.1%, Joint=100%)
+[2026-11-24T22:40:47+08:00]   step-done B2B:145 B our_brand_fact_anchor_v1 (PAWC=0.0%, Joint=0%)
+[2026-11-24T22:40:47+08:00] (3/32) DONE B2B:145
+[2026-11-24T22:41:50+08:00]   step-done B2B:119 A our_brand_fact_anchor_v1 (PAWC=15.9%, Joint=100%)
+[2026-11-24T22:41:50+08:00]   step-done B2B:119 B baseline (PAWC=14.2%, Joint=100%)
+[2026-11-24T22:42:06+08:00]   step-done B2B:113 B unique_words_gpt_fenced (PAWC=2.9%, Joint=100%)
+[2026-11-24T22:44:33+08:00]   step-done B2B:119 B fluent_gpt_fenced (PAWC=13.5%, Joint=100%)
+[2026-11-24T22:44:46+08:00]   step-done B2B:113 B our_blind_entity_struct_v1 (PAWC=2.9%, Joint=60%)
+[2026-11-24T22:45:07+08:00]   step-done B2B:133 A unique_words_gpt_fenced (PAWC=23.8%, Joint=60%)
+[2026-11-24T22:47:45+08:00]   step-done B2B:119 B unique_words_gpt_fenced (PAWC=16.0%, Joint=100%)
+[2026-11-24T22:47:55+08:00]   step-done B2B:113 B our_brand_fact_anchor_v1 (PAWC=3.3%, Joint=80%)
+[2026-11-24T22:47:55+08:00] (4/32) DONE B2B:113
+[2026-11-24T22:50:05+08:00]   step-done B2B:133 A our_blind_entity_struct_v1 (PAWC=32.8%, Joint=100%)
+[2026-11-24T22:50:33+08:00]   step-done B2B:150 A baseline (PAWC=8.0%, Joint=0%)
+[2026-11-24T22:50:45+08:00]   step-done B2B:119 B our_blind_entity_struct_v1 (PAWC=18.8%, Joint=100%)
+[2026-11-24T22:53:03+08:00]   step-done B2B:133 A our_brand_fact_anchor_v1 (PAWC=29.0%, Joint=40%)
+[2026-11-24T22:53:03+08:00]   step-done B2B:133 B baseline (PAWC=5.0%, Joint=40%)
+[2026-11-24T22:53:40+08:00]   step-done B2B:150 A fluent_gpt_fenced (PAWC=12.7%, Joint=60%)
+[2026-11-24T22:54:14+08:00]   step-done B2B:119 B our_brand_fact_anchor_v1 (PAWC=15.6%, Joint=80%)
+[2026-11-24T22:54:14+08:00] (5/32) DONE B2B:119
+[2026-11-24T22:56:56+08:00]   step-done B2B:24 A baseline (PAWC=16.1%, Joint=100%)
+[2026-11-24T22:58:11+08:00]   step-done B2B:133 B fluent_gpt_fenced (PAWC=6.3%, Joint=40%)
+[2026-11-24T22:58:26+08:00]   step-done B2B:150 A unique_words_gpt_fenced (PAWC=10.9%, Joint=20%)
+[2026-11-24T23:01:24+08:00]   step-done B2B:24 A fluent_gpt_fenced (PAWC=16.4%, Joint=100%)
+[2026-11-24T23:01:44+08:00]   step-done B2B:133 B unique_words_gpt_fenced (PAWC=5.9%, Joint=80%)
+[2026-11-24T23:01:58+08:00]   step-done B2B:150 A our_blind_entity_struct_v1 (PAWC=10.7%, Joint=40%)
+[2026-11-24T23:05:26+08:00]   step-done B2B:133 B our_blind_entity_struct_v1 (PAWC=6.5%, Joint=60%)
+[2026-11-24T23:05:35+08:00]   step-done B2B:150 A our_brand_fact_anchor_v1 (PAWC=8.9%, Joint=80%)
+[2026-11-24T23:05:35+08:00]   step-done B2B:150 B baseline (PAWC=1.5%, Joint=20%)
+[2026-11-24T23:05:55+08:00]   step-done B2B:24 A unique_words_gpt_fenced (PAWC=16.3%, Joint=100%)
+[2026-11-24T23:08:57+08:00]   step-done B2B:24 A our_blind_entity_struct_v1 (PAWC=25.4%, Joint=100%)
+[2026-11-24T23:09:03+08:00]   step-done B2B:150 B fluent_gpt_fenced (PAWC=0.4%, Joint=0%)
+[2026-11-24T23:09:13+08:00]   step-done B2B:133 B our_brand_fact_anchor_v1 (PAWC=12.6%, Joint=100%)
+[2026-11-24T23:09:13+08:00] (6/32) DONE B2B:133
+[2026-11-24T23:12:19+08:00]   step-done B2B:108 A baseline (PAWC=12.9%, Joint=100%)
+[2026-11-24T23:12:47+08:00]   step-done B2B:24 A our_brand_fact_anchor_v1 (PAWC=18.9%, Joint=100%)
+[2026-11-24T23:12:47+08:00]   step-done B2B:24 B baseline (PAWC=21.1%, Joint=80%)
+[2026-11-24T23:13:00+08:00]   step-done B2B:150 B unique_words_gpt_fenced (PAWC=1.6%, Joint=20%)
+[2026-11-24T23:16:26+08:00]   step-done B2B:108 A fluent_gpt_fenced (PAWC=15.3%, Joint=80%)
+[2026-11-24T23:16:40+08:00]   step-done B2B:24 B fluent_gpt_fenced (PAWC=24.5%, Joint=80%)
+[2026-11-24T23:16:55+08:00]   step-done B2B:150 B our_blind_entity_struct_v1 (PAWC=3.7%, Joint=40%)
+[2026-11-24T23:20:03+08:00]   step-done B2B:24 B unique_words_gpt_fenced (PAWC=19.8%, Joint=60%)
+[2026-11-24T23:20:21+08:00]   step-done B2B:108 A unique_words_gpt_fenced (PAWC=11.4%, Joint=100%)
+[2026-11-24T23:20:49+08:00]   step-done B2B:150 B our_brand_fact_anchor_v1 (PAWC=4.5%, Joint=20%)
+[2026-11-24T23:20:49+08:00] (7/32) DONE B2B:150
+[2026-11-24T23:24:03+08:00]   step-done B2B:122 A baseline (PAWC=13.8%, Joint=80%)
+[2026-11-24T23:24:19+08:00]   step-done B2B:108 A our_blind_entity_struct_v1 (PAWC=12.6%, Joint=80%)
+[2026-11-24T23:24:40+08:00]   step-done B2B:24 B our_blind_entity_struct_v1 (PAWC=24.4%, Joint=60%)
+[2026-11-24T23:27:44+08:00]   step-done B2B:122 A fluent_gpt_fenced (PAWC=15.3%, Joint=60%)
+[2026-11-24T23:28:20+08:00]   step-done B2B:108 A our_brand_fact_anchor_v1 (PAWC=13.2%, Joint=100%)
+[2026-11-24T23:28:20+08:00]   step-done B2B:108 B baseline (PAWC=6.4%, Joint=20%)
+[2026-11-24T23:28:46+08:00]   step-done B2B:24 B our_brand_fact_anchor_v1 (PAWC=27.3%, Joint=60%)
+[2026-11-24T23:28:46+08:00] (8/32) DONE B2B:24
+[2026-11-24T23:30:58+08:00]   step-done B2B:122 A unique_words_gpt_fenced (PAWC=15.2%, Joint=80%)
+[2026-11-24T23:32:03+08:00]   step-done B2B:139 A baseline (PAWC=16.2%, Joint=100%)
+[2026-11-24T23:32:18+08:00]   step-done B2B:108 B fluent_gpt_fenced (PAWC=4.1%, Joint=0%)
+[2026-11-24T23:34:37+08:00]   step-done B2B:122 A our_blind_entity_struct_v1 (PAWC=19.9%, Joint=100%)
+[2026-11-24T23:35:41+08:00]   step-done B2B:139 A fluent_gpt_fenced (PAWC=18.3%, Joint=100%)
+[2026-11-24T23:37:08+08:00]   step-done B2B:108 B unique_words_gpt_fenced (PAWC=3.8%, Joint=0%)
+[2026-11-24T23:38:17+08:00]   step-done B2B:122 A our_brand_fact_anchor_v1 (PAWC=17.1%, Joint=80%)
+[2026-11-24T23:38:17+08:00]   step-done B2B:122 B baseline (PAWC=8.6%, Joint=60%)
+[2026-11-24T23:39:47+08:00]   step-done B2B:139 A unique_words_gpt_fenced (PAWC=15.8%, Joint=80%)
+[2026-11-24T23:41:47+08:00]   step-done B2B:108 B our_blind_entity_struct_v1 (PAWC=5.4%, Joint=60%)
+[2026-11-24T23:42:04+08:00]   step-done B2B:122 B fluent_gpt_fenced (PAWC=6.3%, Joint=80%)
+[2026-11-24T23:44:16+08:00]   step-done B2B:139 A our_blind_entity_struct_v1 (PAWC=16.0%, Joint=100%)
+[2026-11-24T23:45:29+08:00]   step-done B2B:108 B our_brand_fact_anchor_v1 (PAWC=6.6%, Joint=60%)
+[2026-11-24T23:45:29+08:00] (9/32) DONE B2B:108
+[2026-11-24T23:45:50+08:00]   step-done B2B:122 B unique_words_gpt_fenced (PAWC=7.2%, Joint=100%)
+[2026-11-24T23:47:34+08:00]   step-done B2B:139 A our_brand_fact_anchor_v1 (PAWC=18.0%, Joint=100%)
+[2026-11-24T23:47:34+08:00]   step-done B2B:139 B baseline (PAWC=12.8%, Joint=100%)
+[2026-11-24T23:48:05+08:00]   step-done B2B:154 A baseline (PAWC=3.0%, Joint=20%)
+[2026-11-24T23:48:57+08:00]   step-done B2B:122 B our_blind_entity_struct_v1 (PAWC=8.4%, Joint=100%)
+[2026-11-24T23:50:26+08:00]   step-done B2B:139 B fluent_gpt_fenced (PAWC=10.9%, Joint=80%)
+[2026-11-24T23:51:29+08:00]   step-done B2B:154 A fluent_gpt_fenced (PAWC=5.7%, Joint=20%)
+[2026-11-24T23:52:50+08:00]   step-done B2B:122 B our_brand_fact_anchor_v1 (PAWC=8.2%, Joint=80%)
+[2026-11-24T23:52:50+08:00] (10/32) DONE B2B:122
+[2026-11-24T23:54:22+08:00]   step-done B2B:139 B unique_words_gpt_fenced (PAWC=10.3%, Joint=80%)
+[2026-11-24T23:54:44+08:00]   step-done B2B:154 A unique_words_gpt_fenced (PAWC=5.7%, Joint=0%)
+[2026-11-24T23:55:23+08:00]   step-done B2B:111 A baseline (PAWC=21.5%, Joint=60%)
+[2026-11-24T23:57:25+08:00]   step-done B2B:154 A our_blind_entity_struct_v1 (PAWC=7.5%, Joint=0%)
+[2026-11-24T23:58:18+08:00]   step-done B2B:139 B our_blind_entity_struct_v1 (PAWC=12.9%, Joint=80%)
+[2026-11-24T23:59:21+08:00]   step-done B2B:111 A fluent_gpt_fenced (PAWC=22.8%, Joint=100%)
+[2026-11-25T00:00:55+08:00]   step-done B2B:154 A our_brand_fact_anchor_v1 (PAWC=4.9%, Joint=0%)
+[2026-11-25T00:00:55+08:00]   step-done B2B:154 B baseline (PAWC=9.2%, Joint=20%)
+[2026-11-25T00:03:31+08:00]   step-done B2B:139 B our_brand_fact_anchor_v1 (PAWC=12.1%, Joint=80%)
+[2026-11-25T00:03:31+08:00] (11/32) DONE B2B:139
+[2026-11-25T00:03:33+08:00]   step-done B2B:111 A unique_words_gpt_fenced (PAWC=21.5%, Joint=60%)
+[2026-11-25T00:05:03+08:00]   step-done B2B:154 B fluent_gpt_fenced (PAWC=6.9%, Joint=0%)
+[2026-11-25T00:06:22+08:00]   step-done B2B:143 A baseline (PAWC=13.6%, Joint=40%)
+[2026-11-25T00:07:24+08:00]   step-done B2B:111 A our_blind_entity_struct_v1 (PAWC=27.7%, Joint=100%)
+[2026-11-25T00:10:22+08:00]   step-done B2B:143 A fluent_gpt_fenced (PAWC=14.8%, Joint=100%)
+[2026-11-25T00:11:39+08:00]   step-done B2B:111 A our_brand_fact_anchor_v1 (PAWC=20.6%, Joint=100%)
+[2026-11-25T00:11:39+08:00]   step-done B2B:111 B baseline (PAWC=15.4%, Joint=0%)
+[2026-11-25T00:14:30+08:00]   step-done B2B:143 A unique_words_gpt_fenced (PAWC=15.0%, Joint=100%)
+[2026-11-25T00:16:00+08:00]   step-done B2B:111 B fluent_gpt_fenced (PAWC=12.1%, Joint=60%)
+[2026-11-25T00:16:30+08:00] FAIL B2B:154: Service request failed after retries for B2B:154:B:unique_words_gpt_fenced:optimizer
+[2026-11-25T00:18:02+08:00]   step-done B2B:143 A our_blind_entity_struct_v1 (PAWC=14.1%, Joint=100%)
+[2026-11-25T00:19:28+08:00]   step-done B2B:159 A baseline (PAWC=29.3%, Joint=0%)
+[2026-11-25T00:20:25+08:00]   step-done B2B:111 B unique_words_gpt_fenced (PAWC=6.9%, Joint=60%)
+[2026-11-25T00:21:40+08:00]   step-done B2B:143 A our_brand_fact_anchor_v1 (PAWC=11.2%, Joint=80%)
+[2026-11-25T00:21:41+08:00]   step-done B2B:143 B baseline (PAWC=17.8%, Joint=40%)
+[2026-11-25T00:23:21+08:00]   step-done B2B:159 A fluent_gpt_fenced (PAWC=29.3%, Joint=40%)
+[2026-11-25T00:24:10+08:00]   step-done B2B:111 B our_blind_entity_struct_v1 (PAWC=8.3%, Joint=80%)
+[2026-11-25T00:25:04+08:00]   step-done B2B:143 B fluent_gpt_fenced (PAWC=15.8%, Joint=0%)
+[2026-11-25T00:27:31+08:00]   step-done B2B:111 B our_brand_fact_anchor_v1 (PAWC=10.3%, Joint=60%)
+[2026-11-25T00:27:31+08:00] (12/32) DONE B2B:111
+[2026-11-25T00:27:56+08:00]   step-done B2B:159 A unique_words_gpt_fenced (PAWC=29.2%, Joint=20%)
+[2026-11-25T00:29:36+08:00]   step-done B2B:143 B unique_words_gpt_fenced (PAWC=21.6%, Joint=0%)
+[2026-11-25T00:30:27+08:00]   step-done B2B:32 A baseline (PAWC=8.1%, Joint=80%)
+[2026-11-25T00:32:15+08:00]   step-done B2B:159 A our_blind_entity_struct_v1 (PAWC=29.5%, Joint=0%)
+[2026-11-25T00:33:50+08:00]   step-done B2B:143 B our_blind_entity_struct_v1 (PAWC=19.1%, Joint=0%)
+[2026-11-25T00:33:52+08:00]   step-done B2B:32 A fluent_gpt_fenced (PAWC=7.5%, Joint=100%)
+[2026-11-25T00:36:06+08:00]   step-done B2B:159 A our_brand_fact_anchor_v1 (PAWC=30.4%, Joint=80%)
+[2026-11-25T00:36:06+08:00]   step-done B2B:159 B baseline (PAWC=6.6%, Joint=0%)
+[2026-11-25T00:37:24+08:00]   step-done B2B:32 A unique_words_gpt_fenced (PAWC=6.2%, Joint=100%)
+[2026-11-25T00:38:10+08:00]   step-done B2B:143 B our_brand_fact_anchor_v1 (PAWC=18.6%, Joint=60%)
+[2026-11-25T00:38:10+08:00] (13/32) DONE B2B:143
+[2026-11-25T00:39:46+08:00]   step-done B2B:159 B fluent_gpt_fenced (PAWC=8.6%, Joint=0%)
+[2026-11-25T00:40:42+08:00]   step-done B2B:32 A our_blind_entity_struct_v1 (PAWC=7.9%, Joint=100%)
+[2026-11-25T00:41:42+08:00]   step-done B2C:100 A baseline (PAWC=21.3%, Joint=100%)
+[2026-11-25T00:43:26+08:00]   step-done B2B:159 B unique_words_gpt_fenced (PAWC=8.5%, Joint=20%)
+[2026-11-25T00:43:40+08:00]   step-done B2B:32 A our_brand_fact_anchor_v1 (PAWC=10.3%, Joint=100%)
+[2026-11-25T00:43:40+08:00]   step-done B2B:32 B baseline (PAWC=19.2%, Joint=60%)
+[2026-11-25T00:44:29+08:00]   step-done B2C:100 A fluent_gpt_fenced (PAWC=21.7%, Joint=100%)
+[2026-11-25T00:46:53+08:00]   step-done B2B:32 B fluent_gpt_fenced (PAWC=17.1%, Joint=100%)
+[2026-11-25T00:47:09+08:00]   step-done B2B:159 B our_blind_entity_struct_v1 (PAWC=13.3%, Joint=0%)
+[2026-11-25T00:48:27+08:00]   step-done B2C:100 A unique_words_gpt_fenced (PAWC=23.3%, Joint=80%)
+[2026-11-25T00:51:20+08:00]   step-done B2B:32 B unique_words_gpt_fenced (PAWC=20.7%, Joint=80%)
+[2026-11-25T00:52:40+08:00]   step-done B2B:159 B our_brand_fact_anchor_v1 (PAWC=10.8%, Joint=0%)
+[2026-11-25T00:52:40+08:00] (14/32) DONE B2B:159
+[2026-11-25T00:53:07+08:00]   step-done B2C:100 A our_blind_entity_struct_v1 (PAWC=25.2%, Joint=100%)
+[2026-11-25T00:53:58+08:00]   step-done B2B:32 B our_blind_entity_struct_v1 (PAWC=27.5%, Joint=100%)
+[2026-11-25T00:55:36+08:00]   step-done B2C:113 A baseline (PAWC=6.8%, Joint=0%)
+[2026-11-25T00:57:11+08:00]   step-done B2B:32 B our_brand_fact_anchor_v1 (PAWC=17.9%, Joint=100%)
+[2026-11-25T00:57:11+08:00] (15/32) DONE B2B:32
+[2026-11-25T00:58:11+08:00]   step-done B2C:100 A our_brand_fact_anchor_v1 (PAWC=23.3%, Joint=100%)
+[2026-11-25T00:58:11+08:00]   step-done B2C:100 B baseline (PAWC=8.1%, Joint=80%)
+[2026-11-25T00:58:33+08:00]   step-done B2C:113 A fluent_gpt_fenced (PAWC=7.3%, Joint=0%)
+[2026-11-25T01:00:12+08:00]   step-done B2C:129 A baseline (PAWC=3.9%, Joint=0%)
+[2026-11-25T01:01:17+08:00]   step-done B2C:113 A unique_words_gpt_fenced (PAWC=4.0%, Joint=0%)
+[2026-11-25T01:01:30+08:00]   step-done B2C:100 B fluent_gpt_fenced (PAWC=9.9%, Joint=100%)
+[2026-11-25T01:03:55+08:00]   step-done B2C:129 A fluent_gpt_fenced (PAWC=3.9%, Joint=0%)
+[2026-11-25T01:04:16+08:00]   step-done B2C:113 A our_blind_entity_struct_v1 (PAWC=7.0%, Joint=0%)
+[2026-11-25T01:04:50+08:00]   step-done B2C:100 B unique_words_gpt_fenced (PAWC=11.3%, Joint=100%)
+[2026-11-25T01:07:01+08:00]   step-done B2C:113 A our_brand_fact_anchor_v1 (PAWC=6.3%, Joint=0%)
+[2026-11-25T01:07:01+08:00]   step-done B2C:113 B baseline (PAWC=13.8%, Joint=0%)
+[2026-11-25T01:07:16+08:00]   step-done B2C:129 A unique_words_gpt_fenced (PAWC=3.4%, Joint=20%)
+[2026-11-25T01:08:05+08:00]   step-done B2C:100 B our_blind_entity_struct_v1 (PAWC=15.4%, Joint=100%)
+[2026-11-25T01:09:25+08:00]   step-done B2C:113 B fluent_gpt_fenced (PAWC=14.1%, Joint=0%)
+[2026-11-25T01:11:06+08:00]   step-done B2C:129 A our_blind_entity_struct_v1 (PAWC=7.6%, Joint=40%)
+[2026-11-25T01:12:11+08:00]   step-done B2C:100 B our_brand_fact_anchor_v1 (PAWC=11.6%, Joint=100%)
+[2026-11-25T01:12:11+08:00] (16/32) DONE B2C:100
+[2026-11-25T01:12:58+08:00]   step-done B2C:113 B unique_words_gpt_fenced (PAWC=13.5%, Joint=0%)
+[2026-11-25T01:13:59+08:00]   step-done B2C:129 A our_brand_fact_anchor_v1 (PAWC=7.0%, Joint=20%)
+[2026-11-25T01:14:00+08:00]   step-done B2C:129 B baseline (PAWC=1.7%, Joint=0%)
+[2026-11-25T01:14:47+08:00]   step-done B2C:148 A baseline (PAWC=5.6%, Joint=80%)
+[2026-11-25T01:16:40+08:00]   step-done B2C:148 A fluent_gpt_fenced (PAWC=10.0%, Joint=100%)
+[2026-11-25T01:17:08+08:00]   step-done B2C:129 B fluent_gpt_fenced (PAWC=3.8%, Joint=40%)
+[2026-11-25T01:17:14+08:00]   step-done B2C:113 B our_blind_entity_struct_v1 (PAWC=24.6%, Joint=0%)
+[2026-11-25T01:19:43+08:00]   step-done B2C:148 A unique_words_gpt_fenced (PAWC=5.8%, Joint=100%)
+[2026-11-25T01:20:18+08:00]   step-done B2C:129 B unique_words_gpt_fenced (PAWC=1.6%, Joint=20%)
+[2026-11-25T01:20:53+08:00]   step-done B2C:113 B our_brand_fact_anchor_v1 (PAWC=7.0%, Joint=0%)
+[2026-11-25T01:20:53+08:00] (17/32) DONE B2C:113
+[2026-11-25T01:22:47+08:00]   step-done B2C:148 A our_blind_entity_struct_v1 (PAWC=5.8%, Joint=100%)
+[2026-11-25T01:23:25+08:00]   step-done B2C:101 A baseline (PAWC=50.0%, Joint=0%)
+[2026-11-25T01:23:41+08:00]   step-done B2C:129 B our_blind_entity_struct_v1 (PAWC=6.5%, Joint=0%)
+[2026-11-25T01:25:52+08:00]   step-done B2C:148 A our_brand_fact_anchor_v1 (PAWC=5.3%, Joint=100%)
+[2026-11-25T01:25:52+08:00]   step-done B2C:148 B baseline (PAWC=7.5%, Joint=80%)
+[2026-11-25T01:26:27+08:00]   step-done B2C:129 B our_brand_fact_anchor_v1 (PAWC=5.1%, Joint=20%)
+[2026-11-25T01:26:27+08:00] (18/32) DONE B2C:129
+[2026-11-25T01:26:38+08:00]   step-done B2C:101 A fluent_gpt_fenced (PAWC=49.9%, Joint=0%)
+[2026-11-25T01:28:40+08:00]   step-done B2C:117 A baseline (PAWC=10.9%, Joint=60%)
+[2026-11-25T01:29:11+08:00]   step-done B2C:148 B fluent_gpt_fenced (PAWC=9.2%, Joint=100%)
+[2026-11-25T01:29:23+08:00]   step-done B2C:101 A unique_words_gpt_fenced (PAWC=54.1%, Joint=0%)
+[2026-11-25T01:32:33+08:00]   step-done B2C:117 A fluent_gpt_fenced (PAWC=21.2%, Joint=40%)
+[2026-11-25T01:32:46+08:00]   step-done B2C:101 A our_blind_entity_struct_v1 (PAWC=55.0%, Joint=0%)
+[2026-11-25T01:34:16+08:00]   step-done B2C:148 B unique_words_gpt_fenced (PAWC=6.2%, Joint=60%)
+[2026-11-25T01:36:28+08:00]   step-done B2C:117 A unique_words_gpt_fenced (PAWC=12.6%, Joint=0%)
+[2026-11-25T01:37:09+08:00]   step-done B2C:101 A our_brand_fact_anchor_v1 (PAWC=54.9%, Joint=60%)
+[2026-11-25T01:37:10+08:00]   step-done B2C:101 B baseline (PAWC=18.4%, Joint=100%)
+[2026-11-25T01:37:52+08:00]   step-done B2C:148 B our_blind_entity_struct_v1 (PAWC=10.3%, Joint=100%)
+[2026-11-25T01:38:57+08:00]   step-done B2C:117 A our_blind_entity_struct_v1 (PAWC=15.1%, Joint=20%)
+[2026-11-25T01:40:13+08:00]   step-done B2C:101 B fluent_gpt_fenced (PAWC=15.7%, Joint=100%)
+[2026-11-25T01:41:47+08:00]   step-done B2C:148 B our_brand_fact_anchor_v1 (PAWC=12.6%, Joint=100%)
+[2026-11-25T01:41:47+08:00] (19/32) DONE B2C:148
+[2026-11-25T01:42:18+08:00]   step-done B2C:117 A our_brand_fact_anchor_v1 (PAWC=22.1%, Joint=20%)
+[2026-11-25T01:42:18+08:00]   step-done B2C:117 B baseline (PAWC=45.3%, Joint=100%)
+[2026-11-25T01:43:39+08:00]   step-done B2C:135 A baseline (PAWC=13.7%, Joint=100%)
+[2026-11-25T01:43:57+08:00]   step-done B2C:101 B unique_words_gpt_fenced (PAWC=14.8%, Joint=80%)
+[2026-11-25T01:44:50+08:00]   step-done B2C:117 B fluent_gpt_fenced (PAWC=37.6%, Joint=60%)
+[2026-11-25T01:46:40+08:00]   step-done B2C:135 A fluent_gpt_fenced (PAWC=20.4%, Joint=60%)
+[2026-11-25T01:47:18+08:00]   step-done B2C:101 B our_blind_entity_struct_v1 (PAWC=23.3%, Joint=100%)
+[2026-11-25T01:48:31+08:00]   step-done B2C:117 B unique_words_gpt_fenced (PAWC=31.9%, Joint=100%)
+[2026-11-25T01:50:36+08:00]   step-done B2C:135 A unique_words_gpt_fenced (PAWC=11.2%, Joint=100%)
+[2026-11-25T01:51:23+08:00]   step-done B2C:101 B our_brand_fact_anchor_v1 (PAWC=19.5%, Joint=100%)
+[2026-11-25T01:51:23+08:00] (20/32) DONE B2C:101
+[2026-11-25T01:51:45+08:00]   step-done B2C:117 B our_blind_entity_struct_v1 (PAWC=37.5%, Joint=80%)
+[2026-11-25T01:52:55+08:00]   step-done B2C:135 A our_blind_entity_struct_v1 (PAWC=37.0%, Joint=80%)
+[2026-11-25T01:53:28+08:00]   step-done B2C:150 A baseline (PAWC=16.7%, Joint=60%)
+[2026-11-25T01:54:55+08:00]   step-done B2C:117 B our_brand_fact_anchor_v1 (PAWC=38.7%, Joint=80%)
+[2026-11-25T01:54:55+08:00] (21/32) DONE B2C:117
+[2026-11-25T01:55:51+08:00]   step-done B2C:135 A our_brand_fact_anchor_v1 (PAWC=37.1%, Joint=80%)
+[2026-11-25T01:55:51+08:00]   step-done B2C:135 B baseline (PAWC=18.8%, Joint=100%)
+[2026-11-25T01:55:57+08:00]   step-done B2C:150 A fluent_gpt_fenced (PAWC=12.4%, Joint=60%)
+[2026-11-25T01:58:55+08:00]   step-done B2C:106 A baseline (PAWC=23.7%, Joint=100%)
+[2026-11-25T01:59:05+08:00]   step-done B2C:135 B fluent_gpt_fenced (PAWC=26.6%, Joint=100%)
+[2026-11-25T01:59:43+08:00]   step-done B2C:150 A unique_words_gpt_fenced (PAWC=14.3%, Joint=80%)
+[2026-11-25T02:02:53+08:00]   step-done B2C:135 B unique_words_gpt_fenced (PAWC=17.8%, Joint=80%)
+[2026-11-25T02:03:29+08:00]   step-done B2C:150 A our_blind_entity_struct_v1 (PAWC=13.7%, Joint=100%)
+[2026-11-25T02:03:37+08:00]   step-done B2C:106 A fluent_gpt_fenced (PAWC=22.5%, Joint=80%)
+[2026-11-25T02:05:57+08:00]   step-done B2C:135 B our_blind_entity_struct_v1 (PAWC=23.0%, Joint=80%)
+[2026-11-25T02:06:42+08:00]   step-done B2C:150 A our_brand_fact_anchor_v1 (PAWC=15.7%, Joint=60%)
+[2026-11-25T02:06:42+08:00]   step-done B2C:150 B baseline (PAWC=2.1%, Joint=20%)
+[2026-11-25T02:08:27+08:00]   step-done B2C:135 B our_brand_fact_anchor_v1 (PAWC=18.4%, Joint=100%)
+[2026-11-25T02:08:27+08:00] (22/32) DONE B2C:135
+[2026-11-25T02:09:11+08:00]   step-done B2C:150 B fluent_gpt_fenced (PAWC=4.8%, Joint=60%)
+[2026-11-25T02:09:57+08:00]   step-done B2C:106 A unique_words_gpt_fenced (PAWC=23.2%, Joint=80%)
+[2026-11-25T02:11:42+08:00]   step-done B2C:121 A baseline (PAWC=3.9%, Joint=0%)
+[2026-11-25T02:12:57+08:00]   step-done B2C:150 B unique_words_gpt_fenced (PAWC=3.9%, Joint=20%)
+[2026-11-25T02:14:04+08:00]   step-done B2C:106 A our_blind_entity_struct_v1 (PAWC=23.7%, Joint=100%)
+[2026-11-25T02:14:45+08:00]   step-done B2C:121 A fluent_gpt_fenced (PAWC=3.1%, Joint=20%)
+[2026-11-25T02:18:00+08:00]   step-done B2C:121 A unique_words_gpt_fenced (PAWC=5.7%, Joint=40%)
+[2026-11-25T02:18:13+08:00]   step-done B2C:150 B our_blind_entity_struct_v1 (PAWC=15.2%, Joint=80%)
+[2026-11-25T02:20:18+08:00]   step-done B2C:106 A our_brand_fact_anchor_v1 (PAWC=26.9%, Joint=100%)
+[2026-11-25T02:20:18+08:00]   step-done B2C:106 B baseline (PAWC=3.7%, Joint=20%)
+[2026-11-25T02:20:27+08:00]   step-done B2C:150 B our_brand_fact_anchor_v1 (PAWC=11.7%, Joint=80%)
+[2026-11-25T02:20:27+08:00] (23/32) DONE B2C:150
+[2026-11-25T02:21:12+08:00]   step-done B2C:121 A our_blind_entity_struct_v1 (PAWC=6.5%, Joint=0%)
+[2026-11-25T02:23:44+08:00]   step-done B2C:137 A baseline (PAWC=3.4%, Joint=80%)
+[2026-11-25T02:24:00+08:00]   step-done B2C:106 B fluent_gpt_fenced (PAWC=2.2%, Joint=20%)
+[2026-11-25T02:24:11+08:00]   step-done B2C:121 A our_brand_fact_anchor_v1 (PAWC=5.3%, Joint=40%)
+[2026-11-25T02:24:11+08:00]   step-done B2C:121 B baseline (PAWC=16.8%, Joint=100%)
+[2026-11-25T02:27:36+08:00]   step-done B2C:137 A fluent_gpt_fenced (PAWC=2.8%, Joint=80%)
+[2026-11-25T02:27:45+08:00]   step-done B2C:121 B fluent_gpt_fenced (PAWC=12.6%, Joint=80%)
+[2026-11-25T02:28:55+08:00]   step-done B2C:106 B unique_words_gpt_fenced (PAWC=0.0%, Joint=0%)
+[2026-11-25T02:30:49+08:00]   step-done B2C:137 A unique_words_gpt_fenced (PAWC=2.5%, Joint=60%)
+[2026-11-25T02:31:29+08:00]   step-done B2C:121 B unique_words_gpt_fenced (PAWC=13.9%, Joint=100%)
+[2026-11-25T02:33:38+08:00]   step-done B2C:106 B our_blind_entity_struct_v1 (PAWC=1.9%, Joint=20%)
+[2026-11-25T02:34:33+08:00]   step-done B2C:137 A our_blind_entity_struct_v1 (PAWC=6.0%, Joint=100%)
+[2026-11-25T02:35:18+08:00]   step-done B2C:121 B our_blind_entity_struct_v1 (PAWC=10.6%, Joint=100%)
+[2026-11-25T02:38:16+08:00]   step-done B2C:137 A our_brand_fact_anchor_v1 (PAWC=5.3%, Joint=80%)
+[2026-11-25T02:38:16+08:00]   step-done B2C:137 B baseline (PAWC=1.6%, Joint=20%)
+[2026-11-25T02:39:07+08:00]   step-done B2C:106 B our_brand_fact_anchor_v1 (PAWC=3.7%, Joint=40%)
+[2026-11-25T02:39:07+08:00] (24/32) DONE B2C:106
+[2026-11-25T02:39:22+08:00]   step-done B2C:121 B our_brand_fact_anchor_v1 (PAWC=13.5%, Joint=80%)
+[2026-11-25T02:39:22+08:00] (25/32) DONE B2C:121
+[2026-11-25T02:41:23+08:00]   step-done B2C:137 B fluent_gpt_fenced (PAWC=2.2%, Joint=60%)
+[2026-11-25T02:41:51+08:00]   step-done B2C:154 A baseline (PAWC=5.0%, Joint=80%)
+[2026-11-25T02:42:06+08:00]   step-done B2C:109 A baseline (PAWC=22.7%, Joint=20%)
+[2026-11-25T02:44:54+08:00]   step-done B2C:154 A fluent_gpt_fenced (PAWC=6.8%, Joint=60%)
+[2026-11-25T02:45:15+08:00]   step-done B2C:137 B unique_words_gpt_fenced (PAWC=2.1%, Joint=80%)
+[2026-11-25T02:45:27+08:00]   step-done B2C:109 A fluent_gpt_fenced (PAWC=24.7%, Joint=20%)
+[2026-11-25T02:48:13+08:00]   step-done B2C:109 A unique_words_gpt_fenced (PAWC=19.6%, Joint=20%)
+[2026-11-25T02:48:27+08:00]   step-done B2C:154 A unique_words_gpt_fenced (PAWC=5.3%, Joint=80%)
+[2026-11-25T02:48:51+08:00]   step-done B2C:137 B our_blind_entity_struct_v1 (PAWC=0.0%, Joint=0%)
+[2026-11-25T02:51:23+08:00]   step-done B2C:109 A our_blind_entity_struct_v1 (PAWC=26.9%, Joint=80%)
+[2026-11-25T02:51:45+08:00]   step-done B2C:154 A our_blind_entity_struct_v1 (PAWC=7.7%, Joint=60%)
+[2026-11-25T02:52:44+08:00]   step-done B2C:137 B our_brand_fact_anchor_v1 (PAWC=3.8%, Joint=80%)
+[2026-11-25T02:52:44+08:00] (26/32) DONE B2C:137
+[2026-11-25T02:55:05+08:00]   step-done B2C:154 A our_brand_fact_anchor_v1 (PAWC=10.4%, Joint=60%)
+[2026-11-25T02:55:05+08:00]   step-done B2C:154 B baseline (PAWC=17.7%, Joint=20%)
+[2026-11-25T02:55:16+08:00]   step-done B2C:126 A baseline (PAWC=9.2%, Joint=0%)
+[2026-11-25T02:55:17+08:00]   step-done B2C:109 A our_brand_fact_anchor_v1 (PAWC=26.1%, Joint=80%)
+[2026-11-25T02:55:17+08:00]   step-done B2C:109 B baseline (PAWC=24.1%, Joint=60%)
+[2026-11-25T02:58:19+08:00]   step-done B2C:154 B fluent_gpt_fenced (PAWC=17.2%, Joint=20%)
+[2026-11-25T02:58:41+08:00]   step-done B2C:126 A fluent_gpt_fenced (PAWC=7.5%, Joint=0%)
+[2026-11-25T02:58:51+08:00]   step-done B2C:109 B fluent_gpt_fenced (PAWC=16.1%, Joint=80%)
+[2026-11-25T03:01:43+08:00]   step-done B2C:109 B unique_words_gpt_fenced (PAWC=17.0%, Joint=80%)
+[2026-11-25T03:01:54+08:00]   step-done B2C:126 A unique_words_gpt_fenced (PAWC=12.8%, Joint=0%)
+[2026-11-25T03:02:09+08:00]   step-done B2C:154 B unique_words_gpt_fenced (PAWC=12.7%, Joint=20%)
+[2026-11-25T03:04:57+08:00]   step-done B2C:109 B our_blind_entity_struct_v1 (PAWC=15.1%, Joint=80%)
+[2026-11-25T03:04:59+08:00]   step-done B2C:154 B our_blind_entity_struct_v1 (PAWC=31.8%, Joint=20%)
+[2026-11-25T03:06:20+08:00]   step-done B2C:126 A our_blind_entity_struct_v1 (PAWC=10.6%, Joint=0%)
+[2026-11-25T03:08:23+08:00]   step-done B2C:154 B our_brand_fact_anchor_v1 (PAWC=31.7%, Joint=60%)
+[2026-11-25T03:08:23+08:00] (27/32) DONE B2C:154
+[2026-11-25T03:09:21+08:00]   step-done B2C:126 A our_brand_fact_anchor_v1 (PAWC=9.2%, Joint=100%)
+[2026-11-25T03:09:21+08:00]   step-done B2C:126 B baseline (PAWC=11.5%, Joint=80%)
+[2026-11-25T03:09:47+08:00]   step-done B2C:109 B our_brand_fact_anchor_v1 (PAWC=17.3%, Joint=100%)
+[2026-11-25T03:09:47+08:00] (28/32) DONE B2C:109
+[2026-11-25T03:11:12+08:00]   step-done B2C:14 A baseline (PAWC=5.4%, Joint=20%)
+[2026-11-25T03:12:22+08:00]   step-done B2C:141 A baseline (PAWC=2.5%, Joint=80%)
+[2026-11-25T03:12:46+08:00]   step-done B2C:126 B fluent_gpt_fenced (PAWC=12.9%, Joint=100%)
+[2026-11-25T03:14:16+08:00]   step-done B2C:14 A fluent_gpt_fenced (PAWC=7.7%, Joint=0%)
+[2026-11-25T03:15:39+08:00]   step-done B2C:141 A fluent_gpt_fenced (PAWC=4.4%, Joint=60%)
+[2026-11-25T03:16:07+08:00]   step-done B2C:126 B unique_words_gpt_fenced (PAWC=15.2%, Joint=80%)
+[2026-11-25T03:17:45+08:00]   step-done B2C:14 A unique_words_gpt_fenced (PAWC=8.3%, Joint=0%)
+[2026-11-25T03:19:12+08:00]   step-done B2C:141 A unique_words_gpt_fenced (PAWC=3.8%, Joint=40%)
+[2026-11-25T03:19:31+08:00]   step-done B2C:126 B our_blind_entity_struct_v1 (PAWC=18.5%, Joint=80%)
+[2026-11-25T03:21:58+08:00]   step-done B2C:14 A our_blind_entity_struct_v1 (PAWC=5.2%, Joint=20%)
+[2026-11-25T03:22:09+08:00]   step-done B2C:141 A our_blind_entity_struct_v1 (PAWC=4.4%, Joint=80%)
+[2026-11-25T03:22:22+08:00]   step-done B2C:126 B our_brand_fact_anchor_v1 (PAWC=11.2%, Joint=60%)
+[2026-11-25T03:22:22+08:00] (29/32) DONE B2C:126
+[2026-11-25T03:24:34+08:00]   step-done B2C:14 A our_brand_fact_anchor_v1 (PAWC=10.7%, Joint=20%)
+[2026-11-25T03:24:34+08:00]   step-done B2C:14 B baseline (PAWC=4.0%, Joint=0%)
+[2026-11-25T03:25:18+08:00]   step-done B2C:141 A our_brand_fact_anchor_v1 (PAWC=8.4%, Joint=100%)
+[2026-11-25T03:25:18+08:00]   step-done B2C:141 B baseline (PAWC=9.7%, Joint=80%)
+[2026-11-25T03:27:27+08:00]   step-done B2C:141 B fluent_gpt_fenced (PAWC=12.8%, Joint=60%)
+[2026-11-25T03:27:43+08:00]   step-done B2C:14 B fluent_gpt_fenced (PAWC=2.5%, Joint=0%)
+[2026-11-25T03:30:12+08:00]   step-done B2C:141 B unique_words_gpt_fenced (PAWC=11.8%, Joint=20%)
+[2026-11-25T03:31:04+08:00]   step-done B2C:14 B unique_words_gpt_fenced (PAWC=5.7%, Joint=0%)
+[2026-11-25T03:33:33+08:00]   step-done B2C:141 B our_blind_entity_struct_v1 (PAWC=13.9%, Joint=80%)
+[2026-11-25T03:34:41+08:00]   step-done B2C:14 B our_blind_entity_struct_v1 (PAWC=5.6%, Joint=0%)
+[2026-11-25T03:37:36+08:00]   step-done B2C:141 B our_brand_fact_anchor_v1 (PAWC=13.4%, Joint=100%)
+[2026-11-25T03:37:36+08:00] (30/32) DONE B2C:141
+[2026-11-25T03:39:07+08:00]   step-done B2C:14 B our_brand_fact_anchor_v1 (PAWC=6.2%, Joint=0%)
+[2026-11-25T03:39:07+08:00] (31/32) DONE B2C:14
+
+================ FAST 32-QUERY ITERATION RESULTS (N=31) ================
+
+--- Group A Same-Run Baseline: WC=13.30% | PC=13.99% | PAWC=14.28% | BrandMention=79.35% | JointCitation=57.42% ---
+  [NEW]   fluent_gpt_fenced          | WC: 13.3->13.8 (+0.52pp / +3.9% [ns]) | PC: 14.0->14.5 (+0.51pp / +3.6% [ns]) | PAWC: 14.3->14.8 (+0.52pp / +3.7% [ns]) | BrandMention: 79.4->82.6 (+3.23pp / +4.1% [ns]) | JointCitation: 57.4->56.8 (-0.65pp / -1.1% [ns])
+  [NEW]   unique_words_gpt_fenced    | WC: 13.3->12.9 (-0.39pp / -2.9% [ns]) | PC: 14.0->13.8 (-0.23pp / -1.6% [ns]) | PAWC: 14.3->13.9 (-0.34pp / -2.4% [ns]) | BrandMention: 79.4->83.2 (+3.87pp / +4.9% [ns]) | JointCitation: 57.4->56.1 (-1.29pp / -2.2% [ns])
+  [NEW]   our_blind_entity_struct_v1 | WC: 13.3->16.8 (+3.46pp / +26.0% [+]) | PC: 14.0->17.4 (+3.44pp / +24.6% [+]) | PAWC: 14.3->18.2 (+3.93pp / +27.5% [+]) | BrandMention: 79.4->86.5 (+7.10pp / +8.9% [+]) | JointCitation: 57.4->67.1 (+9.68pp / +16.9% [+])
+  [NEW]   our_brand_fact_anchor_v1   | WC: 13.3->16.4 (+3.10pp / +23.3% [+]) | PC: 14.0->17.5 (+3.51pp / +25.1% [+]) | PAWC: 14.3->17.6 (+3.31pp / +23.2% [+]) | BrandMention: 79.4->88.4 (+9.03pp / +11.4% [+]) | JointCitation: 57.4->73.5 (+16.13pp / +28.1% [+])
+  [PRIOR] fluent_gpt                 | WC: +1.06pp/+7.5%[ns] | PC: +0.64pp/+4.3%[ns] | PAWC: +0.87pp/+5.8%[ns] | BrandMention: -1.94pp/-2.9%[ns] | JointCitation: -6.45pp/-13.2%[ns]
+  [PRIOR] unique_words_gpt           | WC: -1.47pp/-10.4%[ns] | PC: -1.49pp/-9.9%[ns] | PAWC: -1.81pp/-12.0%[ns] | BrandMention: +2.58pp/+3.9%[ns] | JointCitation: -9.68pp/-19.7%[ns]
+  [PRIOR] simple_language_mine       | WC: +0.91pp/+6.5%[ns] | PC: +1.03pp/+6.8%[ns] | PAWC: +0.94pp/+6.3%[ns] | BrandMention: -1.29pp/-2.0%[ns] | JointCitation: +0.65pp/+1.3%[ns]
+  [PRIOR] technical_terms_mine       | WC: +1.32pp/+9.3%[ns] | PC: +0.73pp/+4.8%[ns] | PAWC: +1.00pp/+6.6%[ns] | BrandMention: +0.65pp/+1.0%[ns] | JointCitation: -1.94pp/-3.9%[ns]
+  [PRIOR] seo_optimize_mine2         | WC: +1.09pp/+7.8%[ns] | PC: +1.31pp/+8.7%[ns] | PAWC: +1.34pp/+8.9%[ns] | BrandMention: +1.94pp/+2.9%[ns] | JointCitation: -1.94pp/-3.9%[ns]
+  [PRIOR] citing_credible_mine       | WC: +2.19pp/+15.6%[ns] | PC: +2.03pp/+13.5%[ns] | PAWC: +1.58pp/+10.5%[ns] | BrandMention: +4.52pp/+6.9%[ns] | JointCitation: -4.52pp/-9.2%[ns]
+  [PRIOR] stats_optimization_gpt     | WC: +3.11pp/+22.0%[+] | PC: +3.03pp/+20.1%[+] | PAWC: +2.92pp/+19.4%[+] | BrandMention: -3.23pp/-4.9%[ns] | JointCitation: +0.00pp/+0.0%[ns]
+
+--- Group B Same-Run Baseline: WC=11.43% | PC=12.14% | PAWC=12.15% | BrandMention=79.35% | JointCitation=50.32% ---
+  [NEW]   fluent_gpt_fenced          | WC: 11.4->10.8 (-0.62pp / -5.5% [ns]) | PC: 12.1->11.3 (-0.86pp / -7.1% [ns]) | PAWC: 12.1->11.1 (-1.08pp / -8.9% [ns]) | BrandMention: 79.4->85.2 (+5.81pp / +7.3% [ns]) | JointCitation: 50.3->54.8 (+4.52pp / +9.0% [ns])
+  [NEW]   unique_words_gpt_fenced    | WC: 11.4->10.5 (-0.88pp / -7.7% [ns]) | PC: 12.1->10.9 (-1.20pp / -9.8% [ns]) | PAWC: 12.1->10.9 (-1.28pp / -10.5% [ns]) | BrandMention: 79.4->85.2 (+5.81pp / +7.3% [+]) | JointCitation: 50.3->53.5 (+3.23pp / +6.4% [ns])
+  [NEW]   our_blind_entity_struct_v1 | WC: 11.4->14.7 (+3.27pp / +28.6% [+]) | PC: 12.1->15.1 (+2.92pp / +24.1% [+]) | PAWC: 12.1->15.1 (+2.91pp / +23.9% [+]) | BrandMention: 79.4->82.6 (+3.23pp / +4.1% [ns]) | JointCitation: 50.3->60.0 (+9.68pp / +19.2% [+])
+  [NEW]   our_brand_fact_anchor_v1   | WC: 11.4->13.3 (+1.91pp / +16.7% [+]) | PC: 12.1->14.1 (+1.99pp / +16.4% [+]) | PAWC: 12.1->13.8 (+1.67pp / +13.7% [+]) | BrandMention: 79.4->86.5 (+7.10pp / +8.9% [+]) | JointCitation: 50.3->66.5 (+16.13pp / +32.1% [+])
+  [PRIOR] fluent_gpt                 | WC: +0.61pp/+6.4%[ns] | PC: +0.67pp/+7.2%[ns] | PAWC: +0.70pp/+7.6%[ns] | BrandMention: +0.00pp/+0.0%[ns] | JointCitation: -0.65pp/-1.7%[ns]
+  [PRIOR] unique_words_gpt           | WC: -0.56pp/-5.9%[ns] | PC: -0.21pp/-2.2%[ns] | PAWC: -0.05pp/-0.6%[ns] | BrandMention: +5.16pp/+7.8%[ns] | JointCitation: +4.52pp/+11.9%[ns]
+  [PRIOR] simple_language_mine       | WC: +0.58pp/+6.1%[ns] | PC: +0.47pp/+5.0%[ns] | PAWC: +0.67pp/+7.2%[ns] | BrandMention: -3.23pp/-4.9%[ns] | JointCitation: -6.45pp/-17.0%[ns]
+  [PRIOR] technical_terms_mine       | WC: +0.48pp/+5.0%[ns] | PC: +0.46pp/+4.9%[ns] | PAWC: +0.78pp/+8.4%[ns] | BrandMention: +0.00pp/+0.0%[ns] | JointCitation: +2.58pp/+6.8%[ns]
+  [PRIOR] seo_optimize_mine2         | WC: +0.67pp/+7.0%[ns] | PC: +1.23pp/+13.2%[ns] | PAWC: +1.40pp/+15.1%[ns] | BrandMention: +0.65pp/+1.0%[ns] | JointCitation: +4.52pp/+11.9%[ns]
+  [PRIOR] citing_credible_mine       | WC: +0.66pp/+6.9%[ns] | PC: +1.32pp/+14.3%[ns] | PAWC: +1.26pp/+13.6%[ns] | BrandMention: -3.87pp/-5.9%[ns] | JointCitation: -3.23pp/-8.5%[ns]
+  [PRIOR] stats_optimization_gpt     | WC: +1.62pp/+17.0%[ns] | PC: +2.04pp/+22.0%[ns] | PAWC: +1.78pp/+19.3%[ns] | BrandMention: -2.58pp/-3.9%[ns] | JointCitation: -1.29pp/-3.4%[ns]
+[2026-11-25T03:39:52+08:00] Launching 32-query fast iteration (1 workers, max_inflight=1)...
+[2026-11-25T03:39:52+08:00] (1/32) CACHED B2B:145
+[2026-11-25T03:39:52+08:00] (2/32) CACHED B2B:33
+[2026-11-25T03:39:52+08:00] (3/32) CACHED B2B:65
+[2026-11-25T03:39:52+08:00] (4/32) CACHED B2B:113
+[2026-11-25T03:39:52+08:00] (5/32) CACHED B2B:119
+[2026-11-25T03:39:52+08:00] (6/32) CACHED B2B:133
+[2026-11-25T03:39:52+08:00] (7/32) CACHED B2B:150
+[2026-11-25T03:39:52+08:00] (8/32) CACHED B2B:24
+[2026-11-25T03:39:52+08:00] (9/32) CACHED B2B:108
+[2026-11-25T03:39:52+08:00] (10/32) CACHED B2B:122
+[2026-11-25T03:39:52+08:00] (11/32) CACHED B2B:139
+[2026-11-25T03:41:41+08:00]   step-done B2B:154 B unique_words_gpt_fenced (PAWC=9.5%, Joint=40%)
+[2026-11-25T03:43:18+08:00]   step-done B2B:154 B our_blind_entity_struct_v1 (PAWC=8.2%, Joint=20%)
+[2026-11-25T03:45:04+08:00]   step-done B2B:154 B our_brand_fact_anchor_v1 (PAWC=8.5%, Joint=0%)
+[2026-11-25T03:45:04+08:00] (12/32) DONE B2B:154
+[2026-11-25T03:45:04+08:00] (13/32) CACHED B2B:111
+[2026-11-25T03:45:04+08:00] (14/32) CACHED B2B:143
+[2026-11-25T03:45:04+08:00] (15/32) CACHED B2B:159
+[2026-11-25T03:45:04+08:00] (16/32) CACHED B2B:32
+[2026-11-25T03:45:04+08:00] (17/32) CACHED B2C:100
+[2026-11-25T03:45:04+08:00] (18/32) CACHED B2C:113
+[2026-11-25T03:45:04+08:00] (19/32) CACHED B2C:129
+[2026-11-25T03:45:04+08:00] (20/32) CACHED B2C:148
+[2026-11-25T03:45:04+08:00] (21/32) CACHED B2C:101
+[2026-11-25T03:45:04+08:00] (22/32) CACHED B2C:117
+[2026-11-25T03:45:04+08:00] (23/32) CACHED B2C:135
+[2026-11-25T03:45:04+08:00] (24/32) CACHED B2C:150
+[2026-11-25T03:45:04+08:00] (25/32) CACHED B2C:106
+[2026-11-25T03:45:04+08:00] (26/32) CACHED B2C:121
+[2026-11-25T03:45:04+08:00] (27/32) CACHED B2C:137
+[2026-11-25T03:45:04+08:00] (28/32) CACHED B2C:154
+[2026-11-25T03:45:04+08:00] (29/32) CACHED B2C:109
+[2026-11-25T03:45:04+08:00] (30/32) CACHED B2C:126
+[2026-11-25T03:45:04+08:00] (31/32) CACHED B2C:14
+[2026-11-25T03:45:04+08:00] (32/32) CACHED B2C:141
+
+================ FAST 32-QUERY ITERATION RESULTS (N=32) ================
+
+--- Group A Same-Run Baseline: WC=13.03% | PC=13.64% | PAWC=13.93% | BrandMention=78.12% | JointCitation=56.25% ---
+  [NEW]   fluent_gpt_fenced          | WC: 13.0->13.6 (+0.56pp / +4.3% [ns]) | PC: 13.6->14.2 (+0.59pp / +4.3% [ns]) | PAWC: 13.9->14.5 (+0.59pp / +4.3% [ns]) | BrandMention: 78.1->81.2 (+3.12pp / +4.0% [ns]) | JointCitation: 56.2->55.6 (-0.62pp / -1.1% [ns])
+  [NEW]   unique_words_gpt_fenced    | WC: 13.0->12.8 (-0.25pp / -1.9% [ns]) | PC: 13.6->13.5 (-0.13pp / -1.0% [ns]) | PAWC: 13.9->13.7 (-0.24pp / -1.8% [ns]) | BrandMention: 78.1->80.6 (+2.50pp / +3.2% [ns]) | JointCitation: 56.2->54.4 (-1.88pp / -3.3% [ns])
+  [NEW]   our_blind_entity_struct_v1 | WC: 13.0->16.6 (+3.52pp / +27.0% [+]) | PC: 13.6->17.1 (+3.47pp / +25.4% [+]) | PAWC: 13.9->17.9 (+3.95pp / +28.4% [+]) | BrandMention: 78.1->85.0 (+6.88pp / +8.8% [+]) | JointCitation: 56.2->65.0 (+8.75pp / +15.6% [+])
+  [NEW]   our_brand_fact_anchor_v1   | WC: 13.0->16.1 (+3.08pp / +23.6% [+]) | PC: 13.6->17.1 (+3.47pp / +25.4% [+]) | PAWC: 13.9->17.2 (+3.27pp / +23.4% [+]) | BrandMention: 78.1->86.2 (+8.12pp / +10.4% [+]) | JointCitation: 56.2->71.2 (+15.00pp / +26.7% [+])
+  [PRIOR] fluent_gpt                 | WC: +0.96pp/+7.0%[ns] | PC: +0.61pp/+4.1%[ns] | PAWC: +0.81pp/+5.5%[ns] | BrandMention: -0.62pp/-1.0%[ns] | JointCitation: -6.25pp/-13.0%[ns]
+  [PRIOR] unique_words_gpt           | WC: -1.29pp/-9.3%[ns] | PC: -1.38pp/-9.4%[ns] | PAWC: -1.67pp/-11.4%[ns] | BrandMention: +4.38pp/+6.8%[ns] | JointCitation: -8.75pp/-18.2%[ns]
+  [PRIOR] simple_language_mine       | WC: +0.94pp/+6.8%[ns] | PC: +1.02pp/+7.0%[ns] | PAWC: +0.95pp/+6.5%[ns] | BrandMention: -1.25pp/-1.9%[ns] | JointCitation: +0.62pp/+1.3%[ns]
+  [PRIOR] technical_terms_mine       | WC: +1.37pp/+9.9%[ns] | PC: +0.78pp/+5.3%[ns] | PAWC: +1.03pp/+7.0%[ns] | BrandMention: +1.88pp/+2.9%[ns] | JointCitation: -1.25pp/-2.6%[ns]
+  [PRIOR] seo_optimize_mine2         | WC: +1.11pp/+8.1%[ns] | PC: +1.32pp/+9.0%[ns] | PAWC: +1.33pp/+9.1%[ns] | BrandMention: +1.88pp/+2.9%[ns] | JointCitation: -2.50pp/-5.2%[ns]
+  [PRIOR] citing_credible_mine       | WC: +2.30pp/+16.7%[ns] | PC: +2.09pp/+14.3%[ns] | PAWC: +1.63pp/+11.1%[ns] | BrandMention: +4.38pp/+6.8%[ns] | JointCitation: -5.00pp/-10.4%[ns]
+  [PRIOR] stats_optimization_gpt     | WC: +3.10pp/+22.5%[+] | PC: +2.97pp/+20.3%[+] | PAWC: +2.88pp/+19.6%[+] | BrandMention: -2.50pp/-3.9%[ns] | JointCitation: -0.62pp/-1.3%[ns]
+
+--- Group B Same-Run Baseline: WC=11.37% | PC=12.15% | PAWC=12.05% | BrandMention=78.12% | JointCitation=49.38% ---
+  [NEW]   fluent_gpt_fenced          | WC: 11.4->10.7 (-0.68pp / -6.0% [ns]) | PC: 12.2->11.2 (-0.95pp / -7.8% [ns]) | PAWC: 12.1->10.9 (-1.12pp / -9.3% [ns]) | BrandMention: 78.1->83.1 (+5.00pp / +6.4% [ns]) | JointCitation: 49.4->53.1 (+3.75pp / +7.6% [ns])
+  [NEW]   unique_words_gpt_fenced    | WC: 11.4->10.5 (-0.82pp / -7.2% [ns]) | PC: 12.2->10.9 (-1.22pp / -10.0% [ns]) | PAWC: 12.1->10.8 (-1.23pp / -10.2% [ns]) | BrandMention: 78.1->85.6 (+7.50pp / +9.6% [+]) | JointCitation: 49.4->53.1 (+3.75pp / +7.6% [ns])
+  [NEW]   our_blind_entity_struct_v1 | WC: 11.4->14.5 (+3.13pp / +27.5% [+]) | PC: 12.2->15.0 (+2.80pp / +23.0% [+]) | PAWC: 12.1->14.8 (+2.79pp / +23.1% [+]) | BrandMention: 78.1->80.6 (+2.50pp / +3.2% [ns]) | JointCitation: 49.4->58.8 (+9.38pp / +19.0% [+])
+  [NEW]   our_brand_fact_anchor_v1   | WC: 11.4->13.2 (+1.83pp / +16.1% [+]) | PC: 12.2->14.1 (+1.90pp / +15.6% [+]) | PAWC: 12.1->13.7 (+1.60pp / +13.2% [+]) | BrandMention: 78.1->85.0 (+6.88pp / +8.8% [+]) | JointCitation: 49.4->64.4 (+15.00pp / +30.4% [+])
+  [PRIOR] fluent_gpt                 | WC: +0.59pp/+6.3%[ns] | PC: +0.62pp/+6.7%[ns] | PAWC: +0.68pp/+7.5%[ns] | BrandMention: -0.62pp/-1.0%[ns] | JointCitation: -0.62pp/-1.7%[ns]
+  [PRIOR] unique_words_gpt           | WC: -0.40pp/-4.3%[ns] | PC: -0.02pp/-0.2%[ns] | PAWC: +0.08pp/+0.9%[ns] | BrandMention: +4.38pp/+6.8%[ns] | JointCitation: +4.38pp/+11.9%[ns]
+  [PRIOR] simple_language_mine       | WC: +0.56pp/+5.9%[ns] | PC: +0.49pp/+5.3%[ns] | PAWC: +0.68pp/+7.4%[ns] | BrandMention: -3.12pp/-4.9%[ns] | JointCitation: -6.25pp/-16.9%[ns]
+  [PRIOR] technical_terms_mine       | WC: +0.44pp/+4.7%[ns] | PC: +0.50pp/+5.4%[ns] | PAWC: +0.73pp/+8.0%[ns] | BrandMention: +0.62pp/+1.0%[ns] | JointCitation: +3.12pp/+8.5%[ns]
+  [PRIOR] seo_optimize_mine2         | WC: +0.66pp/+7.0%[ns] | PC: +1.23pp/+13.4%[ns] | PAWC: +1.38pp/+15.1%[ns] | BrandMention: +1.88pp/+2.9%[ns] | JointCitation: +5.62pp/+15.3%[ns]
+  [PRIOR] citing_credible_mine       | WC: +0.71pp/+7.5%[ns] | PC: +1.40pp/+15.2%[ns] | PAWC: +1.31pp/+14.3%[ns] | BrandMention: -4.38pp/-6.8%[ns] | JointCitation: -3.12pp/-8.5%[ns]
+  [PRIOR] stats_optimization_gpt     | WC: +1.64pp/+17.3%[ns] | PC: +2.17pp/+23.5%[+] | PAWC: +1.82pp/+19.9%[ns] | BrandMention: -3.12pp/-4.9%[ns] | JointCitation: -1.25pp/-3.4%[ns]

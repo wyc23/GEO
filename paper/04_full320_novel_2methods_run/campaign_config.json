@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-11-26T06:35:00+08:00",
+  "official_commit": "c9e985f2bc4b539a01e8e9d226ff2a3d8d29a888",
+  "service_config": "task1027/llm_service_opencode.md",
+  "manifest": "experiments/task1027/full_dataset_audit_v1/targets_all_reselected_v1.jsonl",
+  "manifest_sha256": "de842fe66b77931766acee8246f10648fa6a2a297ab5cc1b23a9283d74456f06",
+  "methods": [
+    "our_blind_entity_struct_v1",
+    "our_brand_fact_anchor_v1"
+  ],
+  "completions": 5,
+  "answer_temperature": 0.5,
+  "optimizer_temperature": 0.0,
+  "workers": 3,
+  "max_inflight": 3,
+  "total_queries": 320
+}

@@ -1,0 +1,15 @@
+{
+  "phase": "complete",
+  "pid": 1746213,
+  "started_at": "2026-11-26T22:56:14+08:00",
+  "updated_at": "2026-11-26T22:59:46+08:00",
+  "total_queries": 16,
+  "completed_count": 16,
+  "failed_count": 0,
+  "active_count": 0,
+  "active_queries": [],
+  "elapsed_minutes": 3.54,
+  "queries_per_minute": 4.52,
+  "eta_minutes": 0.0,
+  "failed": {}
+}

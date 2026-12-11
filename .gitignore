@@ -194,3 +194,19 @@ task1027/llm_service*.md
 *llm_service*.md
 *api_key*
 *oc_api*
+
+# Allow curated paper/ data & logs package (while keeping multi-GB uncompressed unpacked files ignored if collaborator runs unpack_all_zst.sh!)
+!paper/**
+paper/**/__pycache__/
+paper/**/*.pyc
+paper/01_raw_benchmark_dataset/*.jsonl
+paper/02_dataset_audit_and_target_manifest/audit_results_320q_3200sources.jsonl
+paper/02_dataset_audit_and_target_manifest/audit_worker_llm_calls/
+paper/03_full320_legacy_8methods_run/*.jsonl
+paper/03_full320_legacy_8methods_run/intermediate_per_query_logs_and_service_calls_*/
+paper/04_full320_novel_2methods_run/*.jsonl
+paper/04_full320_novel_2methods_run/intermediate_per_query_logs_and_service_calls_*/
+paper/04_full320_novel_2methods_run/pilot_32q_prompt_development/results_pilot32_new_methods.jsonl
+paper/04_full320_novel_2methods_run/pilot_32q_prompt_development/intermediate_pilot32_service_calls/
+paper/06_controlled_mechanism_validations/*/*.jsonl
+paper/06_controlled_mechanism_validations/*/intermediate_*/

@@ -1,0 +1,10 @@
+{
+  "phase": "complete",
+  "started_at": "2026-11-16T23:22:16+08:00",
+  "updated_at": "2026-11-16T23:24:16+08:00",
+  "total": 320,
+  "completed_count": 320,
+  "failed_count": 0,
+  "failed": {},
+  "workers": 4
+}

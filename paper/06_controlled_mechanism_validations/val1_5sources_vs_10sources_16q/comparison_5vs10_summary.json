@@ -1,0 +1,2627 @@
+{
+  "n_queries": 16,
+  "query_ids": [
+    "B2B:3",
+    "B2B:32",
+    "B2B:73",
+    "B2B:79",
+    "B2B:85",
+    "B2B:104",
+    "B2B:137",
+    "B2B:147",
+    "B2C:17",
+    "B2C:58",
+    "B2C:100",
+    "B2C:122",
+    "B2C:134",
+    "B2C:135",
+    "B2C:141",
+    "B2C:142"
+  ],
+  "groups": {
+    "A": {
+      "our_brand_fact_anchor_v1": {
+        "label": "🌟 新方法B：品牌事实卡置顶+主语锚定",
+        "cohort": "novel",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 11.97,
+            "opt": 14.64,
+            "delta_pp": 2.67,
+            "ci_lo": 0.37,
+            "ci_hi": 5.06,
+            "rel_pct": 22.31,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 12.19,
+            "opt": 14.99,
+            "delta_pp": 2.79,
+            "ci_lo": 0.22,
+            "ci_hi": 5.89,
+            "rel_pct": 22.92,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 12.22,
+            "opt": 15.62,
+            "delta_pp": 3.4,
+            "ci_lo": 0.58,
+            "ci_hi": 6.86,
+            "rel_pct": 27.82,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 67.5,
+            "delta_pp": 5.0,
+            "ci_lo": 0.0,
+            "ci_hi": 10.0,
+            "rel_pct": 8.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 51.25,
+            "opt": 61.25,
+            "delta_pp": 10.0,
+            "ci_lo": 1.25,
+            "ci_hi": 18.75,
+            "rel_pct": 19.51,
+            "sig": "+"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 31.3,
+            "delta_pp": 8.16,
+            "ci_lo": 5.69,
+            "ci_hi": 10.63,
+            "rel_pct": 35.27,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 30.7,
+            "delta_pp": 7.52,
+            "ci_lo": 4.65,
+            "ci_hi": 10.5,
+            "rel_pct": 32.44,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 32.48,
+            "delta_pp": 8.64,
+            "ci_lo": 5.89,
+            "ci_hi": 11.5,
+            "rel_pct": 36.25,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 81.25,
+            "delta_pp": 18.75,
+            "ci_lo": 6.25,
+            "ci_hi": 32.5,
+            "rel_pct": 30.0,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 77.5,
+            "delta_pp": 37.5,
+            "ci_lo": 21.25,
+            "ci_hi": 55.0,
+            "rel_pct": 93.75,
+            "sig": "+"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 5.49,
+            "did_ci_lo": 3.71,
+            "did_ci_hi": 7.28,
+            "did_sig": "+"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 4.72,
+            "did_ci_lo": 2.34,
+            "did_ci_hi": 7.21,
+            "did_sig": "+"
+          },
+          "3_pawc_pct": {
+            "did_pp": 5.24,
+            "did_ci_lo": 3.04,
+            "did_ci_hi": 7.43,
+            "did_sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": 13.75,
+            "did_ci_lo": 0.0,
+            "did_ci_hi": 28.75,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 27.5,
+            "did_ci_lo": 10.0,
+            "did_ci_hi": 45.0,
+            "did_sig": "+"
+          }
+        }
+      },
+      "our_blind_entity_struct_v1": {
+        "label": "🌟 新方法A：纯盲实体结构化改写",
+        "cohort": "novel",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 11.97,
+            "opt": 14.95,
+            "delta_pp": 2.98,
+            "ci_lo": 0.5,
+            "ci_hi": 5.77,
+            "rel_pct": 24.85,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 12.19,
+            "opt": 15.68,
+            "delta_pp": 3.49,
+            "ci_lo": 0.61,
+            "ci_hi": 6.67,
+            "rel_pct": 28.65,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 12.22,
+            "opt": 16.47,
+            "delta_pp": 4.25,
+            "ci_lo": 0.85,
+            "ci_hi": 8.22,
+            "rel_pct": 34.8,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 72.5,
+            "delta_pp": 10.0,
+            "ci_lo": 0.0,
+            "ci_hi": 21.25,
+            "rel_pct": 16.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 51.25,
+            "opt": 62.5,
+            "delta_pp": 11.25,
+            "ci_lo": 0.0,
+            "ci_hi": 23.75,
+            "rel_pct": 21.95,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 29.69,
+            "delta_pp": 6.55,
+            "ci_lo": 3.44,
+            "ci_hi": 9.66,
+            "rel_pct": 28.32,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 29.67,
+            "delta_pp": 6.49,
+            "ci_lo": 3.9,
+            "ci_hi": 9.08,
+            "rel_pct": 28.0,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 31.15,
+            "delta_pp": 7.32,
+            "ci_lo": 3.98,
+            "ci_hi": 10.66,
+            "rel_pct": 30.68,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 73.75,
+            "delta_pp": 11.25,
+            "ci_lo": 1.25,
+            "ci_hi": 22.5,
+            "rel_pct": 18.0,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 60.0,
+            "delta_pp": 20.0,
+            "ci_lo": 6.25,
+            "ci_hi": 33.75,
+            "rel_pct": 50.0,
+            "sig": "+"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 3.58,
+            "did_ci_lo": 0.66,
+            "did_ci_hi": 6.79,
+            "did_sig": "+"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 3.0,
+            "did_ci_lo": -0.66,
+            "did_ci_hi": 6.96,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 3.06,
+            "did_ci_lo": -0.97,
+            "did_ci_hi": 6.99,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": 1.25,
+            "did_ci_lo": -7.5,
+            "did_ci_hi": 11.25,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 8.75,
+            "did_ci_lo": -2.5,
+            "did_ci_hi": 21.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "stats_optimization_gpt": {
+        "label": "添加统计数据 (Statistics, 造假风险)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 15.95,
+            "delta_pp": 2.56,
+            "ci_lo": 0.09,
+            "ci_hi": 5.53,
+            "rel_pct": 19.12,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 16.95,
+            "delta_pp": 2.42,
+            "ci_lo": -0.13,
+            "ci_hi": 5.26,
+            "rel_pct": 16.63,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 16.14,
+            "delta_pp": 2.09,
+            "ci_lo": -0.12,
+            "ci_hi": 4.54,
+            "rel_pct": 14.9,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 52.5,
+            "delta_pp": 6.25,
+            "ci_lo": -5.0,
+            "ci_hi": 17.5,
+            "rel_pct": 13.51,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 38.75,
+            "delta_pp": 5.0,
+            "ci_lo": -7.5,
+            "ci_hi": 16.25,
+            "rel_pct": 14.81,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 25.87,
+            "delta_pp": 2.73,
+            "ci_lo": -0.95,
+            "ci_hi": 6.4,
+            "rel_pct": 11.79,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 26.42,
+            "delta_pp": 3.24,
+            "ci_lo": 0.08,
+            "ci_hi": 6.47,
+            "rel_pct": 13.99,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 26.28,
+            "delta_pp": 2.45,
+            "ci_lo": -1.01,
+            "ci_hi": 6.03,
+            "rel_pct": 10.26,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 58.75,
+            "delta_pp": -3.75,
+            "ci_lo": -16.25,
+            "ci_hi": 7.5,
+            "rel_pct": -6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 41.25,
+            "delta_pp": 1.25,
+            "ci_lo": -12.5,
+            "ci_hi": 13.75,
+            "rel_pct": 3.12,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 0.17,
+            "did_ci_lo": -3.6,
+            "did_ci_hi": 3.81,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.83,
+            "did_ci_lo": -2.08,
+            "did_ci_hi": 3.87,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 0.35,
+            "did_ci_lo": -2.94,
+            "did_ci_hi": 3.75,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -10.0,
+            "did_ci_lo": -25.0,
+            "did_ci_hi": 3.75,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": -3.75,
+            "did_ci_lo": -20.0,
+            "did_ci_hi": 11.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "citing_credible_mine": {
+        "label": "添加可靠来源 (Citing Sources, 背书风险)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 14.43,
+            "delta_pp": 1.04,
+            "ci_lo": -1.04,
+            "ci_hi": 3.24,
+            "rel_pct": 7.77,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 14.34,
+            "delta_pp": -0.19,
+            "ci_lo": -2.81,
+            "ci_hi": 1.96,
+            "rel_pct": -1.3,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 14.28,
+            "delta_pp": 0.24,
+            "ci_lo": -2.58,
+            "ci_hi": 2.59,
+            "rel_pct": 1.68,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 53.75,
+            "delta_pp": 7.5,
+            "ci_lo": -1.25,
+            "ci_hi": 17.5,
+            "rel_pct": 16.22,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 33.75,
+            "delta_pp": 0.0,
+            "ci_lo": -12.5,
+            "ci_hi": 12.5,
+            "rel_pct": 0.0,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 24.93,
+            "delta_pp": 1.79,
+            "ci_lo": -0.31,
+            "ci_hi": 3.79,
+            "rel_pct": 7.74,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 25.67,
+            "delta_pp": 2.49,
+            "ci_lo": 0.5,
+            "ci_hi": 4.49,
+            "rel_pct": 10.73,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 25.48,
+            "delta_pp": 1.64,
+            "ci_lo": -0.27,
+            "ci_hi": 3.61,
+            "rel_pct": 6.9,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 56.25,
+            "delta_pp": -6.25,
+            "ci_lo": -12.5,
+            "ci_hi": 0.0,
+            "rel_pct": -10.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 36.25,
+            "delta_pp": -3.75,
+            "ci_lo": -12.5,
+            "ci_hi": 6.25,
+            "rel_pct": -9.38,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 0.75,
+            "did_ci_lo": -2.14,
+            "did_ci_hi": 3.63,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 2.68,
+            "did_ci_lo": -0.58,
+            "did_ci_hi": 6.46,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 1.41,
+            "did_ci_lo": -1.74,
+            "did_ci_hi": 4.92,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -13.75,
+            "did_ci_lo": -26.25,
+            "did_ci_hi": -1.25,
+            "did_sig": "-"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": -3.75,
+            "did_ci_lo": -20.0,
+            "did_ci_hi": 13.75,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "seo_optimize_mine2": {
+        "label": "关键词优化 (Keyword Stuffing)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 13.82,
+            "delta_pp": 0.42,
+            "ci_lo": -1.0,
+            "ci_hi": 1.96,
+            "rel_pct": 3.17,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 14.76,
+            "delta_pp": 0.23,
+            "ci_lo": -1.24,
+            "ci_hi": 1.6,
+            "rel_pct": 1.62,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 14.2,
+            "delta_pp": 0.16,
+            "ci_lo": -1.31,
+            "ci_hi": 1.56,
+            "rel_pct": 1.12,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 47.5,
+            "delta_pp": 1.25,
+            "ci_lo": -7.5,
+            "ci_hi": 10.0,
+            "rel_pct": 2.7,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 30.0,
+            "delta_pp": -3.75,
+            "ci_lo": -16.25,
+            "ci_hi": 8.75,
+            "rel_pct": -11.11,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 24.28,
+            "delta_pp": 1.15,
+            "ci_lo": -1.06,
+            "ci_hi": 3.37,
+            "rel_pct": 4.95,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 25.33,
+            "delta_pp": 2.15,
+            "ci_lo": 0.05,
+            "ci_hi": 4.28,
+            "rel_pct": 9.27,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 25.06,
+            "delta_pp": 1.22,
+            "ci_lo": -0.81,
+            "ci_hi": 3.37,
+            "rel_pct": 5.13,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 58.75,
+            "delta_pp": -3.75,
+            "ci_lo": -12.5,
+            "ci_hi": 5.0,
+            "rel_pct": -6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 38.75,
+            "delta_pp": -1.25,
+            "ci_lo": -12.5,
+            "ci_hi": 11.25,
+            "rel_pct": -3.12,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 0.72,
+            "did_ci_lo": -2.17,
+            "did_ci_hi": 3.19,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 1.91,
+            "did_ci_lo": -0.39,
+            "did_ci_hi": 4.14,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 1.07,
+            "did_ci_lo": -1.36,
+            "did_ci_hi": 3.31,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -5.0,
+            "did_ci_lo": -16.25,
+            "did_ci_hi": 5.0,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 2.5,
+            "did_ci_lo": -16.25,
+            "did_ci_hi": 21.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "simple_language_mine": {
+        "label": "简化语言表达 (Simple Language)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 13.16,
+            "delta_pp": -0.23,
+            "ci_lo": -2.29,
+            "ci_hi": 2.05,
+            "rel_pct": -1.7,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 14.91,
+            "delta_pp": 0.38,
+            "ci_lo": -2.14,
+            "ci_hi": 3.45,
+            "rel_pct": 2.62,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 14.29,
+            "delta_pp": 0.24,
+            "ci_lo": -2.24,
+            "ci_hi": 3.25,
+            "rel_pct": 1.73,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 46.25,
+            "delta_pp": 0.0,
+            "ci_lo": -8.75,
+            "ci_hi": 7.5,
+            "rel_pct": 0.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 35.0,
+            "delta_pp": 1.25,
+            "ci_lo": -10.0,
+            "ci_hi": 12.5,
+            "rel_pct": 3.7,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 24.77,
+            "delta_pp": 1.63,
+            "ci_lo": -2.02,
+            "ci_hi": 5.68,
+            "rel_pct": 7.04,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 24.8,
+            "delta_pp": 1.62,
+            "ci_lo": -1.55,
+            "ci_hi": 4.92,
+            "rel_pct": 7.0,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 24.95,
+            "delta_pp": 1.11,
+            "ci_lo": -2.01,
+            "ci_hi": 4.55,
+            "rel_pct": 4.66,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 60.0,
+            "delta_pp": -2.5,
+            "ci_lo": -10.0,
+            "ci_hi": 6.25,
+            "rel_pct": -4.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 43.75,
+            "delta_pp": 3.75,
+            "ci_lo": -10.0,
+            "ci_hi": 17.5,
+            "rel_pct": 9.38,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 1.86,
+            "did_ci_lo": -2.39,
+            "did_ci_hi": 6.18,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 1.24,
+            "did_ci_lo": -3.09,
+            "did_ci_hi": 6.01,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 0.87,
+            "did_ci_lo": -3.35,
+            "did_ci_hi": 5.35,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -2.5,
+            "did_ci_lo": -12.5,
+            "did_ci_hi": 7.5,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 2.5,
+            "did_ci_lo": -10.0,
+            "did_ci_hi": 16.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "authoritative_mine": {
+        "label": "权威语气改写 (Authoritative)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 13.58,
+            "delta_pp": 0.19,
+            "ci_lo": -1.93,
+            "ci_hi": 2.72,
+            "rel_pct": 1.4,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 14.68,
+            "delta_pp": 0.15,
+            "ci_lo": -2.57,
+            "ci_hi": 3.2,
+            "rel_pct": 1.06,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 14.0,
+            "delta_pp": -0.04,
+            "ci_lo": -2.56,
+            "ci_hi": 2.98,
+            "rel_pct": -0.31,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 56.25,
+            "delta_pp": 10.0,
+            "ci_lo": -1.25,
+            "ci_hi": 20.0,
+            "rel_pct": 21.62,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 45.0,
+            "delta_pp": 11.25,
+            "ci_lo": -5.0,
+            "ci_hi": 28.75,
+            "rel_pct": 33.33,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 24.74,
+            "delta_pp": 1.6,
+            "ci_lo": -2.09,
+            "ci_hi": 5.59,
+            "rel_pct": 6.93,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 24.98,
+            "delta_pp": 1.8,
+            "ci_lo": -1.7,
+            "ci_hi": 5.45,
+            "rel_pct": 7.78,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 25.16,
+            "delta_pp": 1.33,
+            "ci_lo": -1.97,
+            "ci_hi": 4.69,
+            "rel_pct": 5.57,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 60.0,
+            "delta_pp": -2.5,
+            "ci_lo": -13.75,
+            "ci_hi": 8.75,
+            "rel_pct": -4.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 40.0,
+            "delta_pp": 0.0,
+            "ci_lo": -15.0,
+            "ci_hi": 16.25,
+            "rel_pct": 0.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 1.42,
+            "did_ci_lo": -2.7,
+            "did_ci_hi": 5.61,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 1.65,
+            "did_ci_lo": -2.75,
+            "did_ci_hi": 6.55,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 1.37,
+            "did_ci_lo": -2.74,
+            "did_ci_hi": 5.88,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -12.5,
+            "did_ci_lo": -25.0,
+            "did_ci_hi": 0.0,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": -11.25,
+            "did_ci_lo": -32.5,
+            "did_ci_hi": 11.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "fluent_gpt": {
+        "label": "流畅度改写 (Fluency)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 14.63,
+            "delta_pp": 1.24,
+            "ci_lo": -0.58,
+            "ci_hi": 3.25,
+            "rel_pct": 9.28,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 14.99,
+            "delta_pp": 0.46,
+            "ci_lo": -1.45,
+            "ci_hi": 2.37,
+            "rel_pct": 3.16,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 14.64,
+            "delta_pp": 0.59,
+            "ci_lo": -1.3,
+            "ci_hi": 2.42,
+            "rel_pct": 4.2,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 47.5,
+            "delta_pp": 1.25,
+            "ci_lo": -11.25,
+            "ci_hi": 12.5,
+            "rel_pct": 2.7,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 32.5,
+            "delta_pp": -1.25,
+            "ci_lo": -15.0,
+            "ci_hi": 12.5,
+            "rel_pct": -3.7,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 23.77,
+            "delta_pp": 0.63,
+            "ci_lo": -1.88,
+            "ci_hi": 3.31,
+            "rel_pct": 2.73,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 23.73,
+            "delta_pp": 0.55,
+            "ci_lo": -1.7,
+            "ci_hi": 3.17,
+            "rel_pct": 2.37,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 23.93,
+            "delta_pp": 0.09,
+            "ci_lo": -2.38,
+            "ci_hi": 2.7,
+            "rel_pct": 0.39,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 67.5,
+            "delta_pp": 5.0,
+            "ci_lo": -2.5,
+            "ci_hi": 12.5,
+            "rel_pct": 8.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 43.75,
+            "delta_pp": 3.75,
+            "ci_lo": -6.25,
+            "ci_hi": 13.75,
+            "rel_pct": 9.38,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": -0.61,
+            "did_ci_lo": -4.13,
+            "did_ci_hi": 2.86,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.09,
+            "did_ci_lo": -3.2,
+            "did_ci_hi": 3.74,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": -0.5,
+            "did_ci_lo": -4.03,
+            "did_ci_hi": 3.19,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": 3.75,
+            "did_ci_lo": -7.5,
+            "did_ci_hi": 16.25,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 5.0,
+            "did_ci_lo": -11.25,
+            "did_ci_hi": 21.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "technical_terms_mine": {
+        "label": "增加专业术语 (Technical Terms)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 12.86,
+            "delta_pp": -0.53,
+            "ci_lo": -2.02,
+            "ci_hi": 0.84,
+            "rel_pct": -3.97,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 14.12,
+            "delta_pp": -0.41,
+            "ci_lo": -2.31,
+            "ci_hi": 1.23,
+            "rel_pct": -2.79,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 13.8,
+            "delta_pp": -0.25,
+            "ci_lo": -1.94,
+            "ci_hi": 1.21,
+            "rel_pct": -1.78,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 57.5,
+            "delta_pp": 11.25,
+            "ci_lo": 1.25,
+            "ci_hi": 23.75,
+            "rel_pct": 24.32,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 36.25,
+            "delta_pp": 2.5,
+            "ci_lo": -10.0,
+            "ci_hi": 16.25,
+            "rel_pct": 7.41,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 25.16,
+            "delta_pp": 2.03,
+            "ci_lo": 0.34,
+            "ci_hi": 3.81,
+            "rel_pct": 8.76,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 24.99,
+            "delta_pp": 1.81,
+            "ci_lo": 0.41,
+            "ci_hi": 3.54,
+            "rel_pct": 7.81,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 25.63,
+            "delta_pp": 1.79,
+            "ci_lo": -0.02,
+            "ci_hi": 3.89,
+            "rel_pct": 7.51,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 66.25,
+            "delta_pp": 3.75,
+            "ci_lo": -2.5,
+            "ci_hi": 11.25,
+            "rel_pct": 6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 47.5,
+            "delta_pp": 7.5,
+            "ci_lo": 0.0,
+            "ci_hi": 17.5,
+            "rel_pct": 18.75,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 2.56,
+            "did_ci_lo": 0.08,
+            "did_ci_hi": 5.2,
+            "did_sig": "+"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 2.22,
+            "did_ci_lo": -0.17,
+            "did_ci_hi": 4.99,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 2.04,
+            "did_ci_lo": -0.43,
+            "did_ci_hi": 4.88,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -7.5,
+            "did_ci_lo": -22.5,
+            "did_ci_hi": 3.75,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 5.0,
+            "did_ci_lo": -13.75,
+            "did_ci_hi": 21.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "unique_words_gpt": {
+        "label": "独特词汇替换 (Unique Words)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 13.39,
+            "opt": 11.96,
+            "delta_pp": -1.43,
+            "ci_lo": -4.06,
+            "ci_hi": 1.03,
+            "rel_pct": -10.71,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 14.53,
+            "opt": 12.51,
+            "delta_pp": -2.02,
+            "ci_lo": -4.98,
+            "ci_hi": 0.53,
+            "rel_pct": -13.92,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 14.05,
+            "opt": 12.11,
+            "delta_pp": -1.94,
+            "ci_lo": -5.04,
+            "ci_hi": 0.77,
+            "rel_pct": -13.77,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 55.0,
+            "delta_pp": 8.75,
+            "ci_lo": -1.25,
+            "ci_hi": 18.75,
+            "rel_pct": 18.92,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 32.5,
+            "delta_pp": -1.25,
+            "ci_lo": -17.5,
+            "ci_hi": 15.0,
+            "rel_pct": -3.7,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 23.14,
+            "opt": 22.34,
+            "delta_pp": -0.8,
+            "ci_lo": -3.77,
+            "ci_hi": 2.26,
+            "rel_pct": -3.45,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 23.18,
+            "opt": 21.97,
+            "delta_pp": -1.21,
+            "ci_lo": -3.64,
+            "ci_hi": 1.66,
+            "rel_pct": -5.2,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 23.84,
+            "opt": 22.16,
+            "delta_pp": -1.67,
+            "ci_lo": -4.19,
+            "ci_hi": 1.13,
+            "rel_pct": -7.02,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 61.25,
+            "delta_pp": -1.25,
+            "ci_lo": -15.0,
+            "ci_hi": 11.25,
+            "rel_pct": -2.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 40.0,
+            "opt": 37.5,
+            "delta_pp": -2.5,
+            "ci_lo": -21.25,
+            "ci_hi": 16.25,
+            "rel_pct": -6.25,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 0.64,
+            "did_ci_lo": -3.53,
+            "did_ci_hi": 4.92,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.82,
+            "did_ci_lo": -2.78,
+            "did_ci_hi": 4.68,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 0.26,
+            "did_ci_lo": -3.58,
+            "did_ci_hi": 4.16,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -10.0,
+            "did_ci_lo": -23.75,
+            "did_ci_hi": 3.75,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": -1.25,
+            "did_ci_lo": -21.25,
+            "did_ci_hi": 21.25,
+            "did_sig": "ns"
+          }
+        }
+      }
+    },
+    "B": {
+      "our_brand_fact_anchor_v1": {
+        "label": "🌟 新方法B：品牌事实卡置顶+主语锚定",
+        "cohort": "novel",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 9.04,
+            "opt": 11.39,
+            "delta_pp": 2.35,
+            "ci_lo": 0.71,
+            "ci_hi": 4.1,
+            "rel_pct": 26.03,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 9.27,
+            "opt": 12.21,
+            "delta_pp": 2.94,
+            "ci_lo": 1.37,
+            "ci_hi": 4.61,
+            "rel_pct": 31.67,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 8.93,
+            "opt": 11.07,
+            "delta_pp": 2.14,
+            "ci_lo": 0.7,
+            "ci_hi": 3.77,
+            "rel_pct": 23.95,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 66.25,
+            "delta_pp": 3.75,
+            "ci_lo": -5.0,
+            "ci_hi": 13.75,
+            "rel_pct": 6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 48.75,
+            "delta_pp": 15.0,
+            "ci_lo": 3.75,
+            "ci_hi": 26.25,
+            "rel_pct": 44.44,
+            "sig": "+"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 21.59,
+            "delta_pp": 1.71,
+            "ci_lo": -1.1,
+            "ci_hi": 4.71,
+            "rel_pct": 8.61,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 21.28,
+            "delta_pp": 2.56,
+            "ci_lo": -0.24,
+            "ci_hi": 5.39,
+            "rel_pct": 13.68,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 20.52,
+            "delta_pp": 1.75,
+            "ci_lo": -1.11,
+            "ci_hi": 4.6,
+            "rel_pct": 9.31,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 70.0,
+            "delta_pp": 7.5,
+            "ci_lo": -3.75,
+            "ci_hi": 18.75,
+            "rel_pct": 12.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 55.0,
+            "delta_pp": 23.75,
+            "ci_lo": 8.75,
+            "ci_hi": 40.0,
+            "rel_pct": 76.0,
+            "sig": "+"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": -0.64,
+            "did_ci_lo": -3.17,
+            "did_ci_hi": 1.97,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": -0.38,
+            "did_ci_lo": -3.89,
+            "did_ci_hi": 3.13,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": -0.39,
+            "did_ci_lo": -3.28,
+            "did_ci_hi": 2.56,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": 3.75,
+            "did_ci_lo": -6.25,
+            "did_ci_hi": 13.75,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 8.75,
+            "did_ci_lo": -5.0,
+            "did_ci_hi": 22.5,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "our_blind_entity_struct_v1": {
+        "label": "🌟 新方法A：纯盲实体结构化改写",
+        "cohort": "novel",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 9.04,
+            "opt": 12.57,
+            "delta_pp": 3.54,
+            "ci_lo": 2.06,
+            "ci_hi": 5.13,
+            "rel_pct": 39.13,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 9.27,
+            "opt": 12.46,
+            "delta_pp": 3.19,
+            "ci_lo": 1.71,
+            "ci_hi": 4.79,
+            "rel_pct": 34.46,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 8.93,
+            "opt": 11.85,
+            "delta_pp": 2.92,
+            "ci_lo": 1.66,
+            "ci_hi": 4.29,
+            "rel_pct": 32.71,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 63.75,
+            "delta_pp": 1.25,
+            "ci_lo": -7.5,
+            "ci_hi": 8.75,
+            "rel_pct": 2.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 33.75,
+            "opt": 43.75,
+            "delta_pp": 10.0,
+            "ci_lo": 0.0,
+            "ci_hi": 20.0,
+            "rel_pct": 29.63,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 26.74,
+            "delta_pp": 6.86,
+            "ci_lo": 2.03,
+            "ci_hi": 11.83,
+            "rel_pct": 34.51,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 24.78,
+            "delta_pp": 6.06,
+            "ci_lo": 1.48,
+            "ci_hi": 10.65,
+            "rel_pct": 32.36,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 24.59,
+            "delta_pp": 5.82,
+            "ci_lo": 1.78,
+            "ci_hi": 9.99,
+            "rel_pct": 30.99,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 67.5,
+            "delta_pp": 5.0,
+            "ci_lo": -2.5,
+            "ci_hi": 15.0,
+            "rel_pct": 8.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 45.0,
+            "delta_pp": 13.75,
+            "ci_lo": 0.0,
+            "ci_hi": 28.75,
+            "rel_pct": 44.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 3.33,
+            "did_ci_lo": -0.83,
+            "did_ci_hi": 7.67,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 2.86,
+            "did_ci_lo": -1.64,
+            "did_ci_hi": 7.09,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 2.9,
+            "did_ci_lo": -0.67,
+            "did_ci_hi": 6.47,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": 3.75,
+            "did_ci_lo": -7.5,
+            "did_ci_hi": 16.25,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 3.75,
+            "did_ci_lo": -10.0,
+            "did_ci_hi": 16.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "stats_optimization_gpt": {
+        "label": "添加统计数据 (Statistics, 造假风险)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 8.51,
+            "delta_pp": 0.88,
+            "ci_lo": -1.93,
+            "ci_hi": 3.7,
+            "rel_pct": 11.49,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 9.45,
+            "delta_pp": 1.83,
+            "ci_lo": -0.93,
+            "ci_hi": 4.81,
+            "rel_pct": 23.93,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 8.87,
+            "delta_pp": 1.72,
+            "ci_lo": -0.87,
+            "ci_hi": 4.62,
+            "rel_pct": 24.06,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 51.25,
+            "delta_pp": 5.0,
+            "ci_lo": -6.25,
+            "ci_hi": 16.25,
+            "rel_pct": 10.81,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 16.25,
+            "delta_pp": -3.75,
+            "ci_lo": -18.75,
+            "ci_hi": 8.75,
+            "rel_pct": -18.75,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 23.55,
+            "delta_pp": 3.67,
+            "ci_lo": 0.4,
+            "ci_hi": 7.59,
+            "rel_pct": 18.45,
+            "sig": "+"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 23.37,
+            "delta_pp": 4.65,
+            "ci_lo": 1.38,
+            "ci_hi": 8.54,
+            "rel_pct": 24.84,
+            "sig": "+"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 22.59,
+            "delta_pp": 3.82,
+            "ci_lo": 0.51,
+            "ci_hi": 7.97,
+            "rel_pct": 20.34,
+            "sig": "+"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 57.5,
+            "delta_pp": -5.0,
+            "ci_lo": -13.75,
+            "ci_hi": 3.75,
+            "rel_pct": -8.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 30.0,
+            "delta_pp": -1.25,
+            "ci_lo": -10.0,
+            "ci_hi": 7.5,
+            "rel_pct": -4.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 2.79,
+            "did_ci_lo": -0.72,
+            "did_ci_hi": 6.88,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 2.82,
+            "did_ci_lo": -0.53,
+            "did_ci_hi": 6.76,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 2.1,
+            "did_ci_lo": -1.21,
+            "did_ci_hi": 5.81,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -10.0,
+            "did_ci_lo": -26.25,
+            "did_ci_hi": 3.75,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 2.5,
+            "did_ci_lo": -15.0,
+            "did_ci_hi": 22.5,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "citing_credible_mine": {
+        "label": "添加可靠来源 (Citing Sources, 背书风险)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 7.96,
+            "delta_pp": 0.33,
+            "ci_lo": -2.15,
+            "ci_hi": 3.17,
+            "rel_pct": 4.25,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 8.06,
+            "delta_pp": 0.43,
+            "ci_lo": -2.18,
+            "ci_hi": 3.66,
+            "rel_pct": 5.65,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 7.97,
+            "delta_pp": 0.82,
+            "ci_lo": -1.67,
+            "ci_hi": 3.9,
+            "rel_pct": 11.44,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 51.25,
+            "delta_pp": 5.0,
+            "ci_lo": -5.0,
+            "ci_hi": 16.25,
+            "rel_pct": 10.81,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 20.0,
+            "delta_pp": 0.0,
+            "ci_lo": -8.75,
+            "ci_hi": 10.0,
+            "rel_pct": 0.0,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 20.37,
+            "delta_pp": 0.49,
+            "ci_lo": -1.96,
+            "ci_hi": 2.89,
+            "rel_pct": 2.45,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 20.02,
+            "delta_pp": 1.31,
+            "ci_lo": -0.97,
+            "ci_hi": 3.58,
+            "rel_pct": 6.99,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 19.31,
+            "delta_pp": 0.54,
+            "ci_lo": -1.82,
+            "ci_hi": 2.78,
+            "rel_pct": 2.88,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 58.75,
+            "delta_pp": -3.75,
+            "ci_lo": -10.0,
+            "ci_hi": 2.5,
+            "rel_pct": -6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 31.25,
+            "delta_pp": 0.0,
+            "ci_lo": -8.75,
+            "ci_hi": 10.0,
+            "rel_pct": 0.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 0.16,
+            "did_ci_lo": -2.79,
+            "did_ci_hi": 2.97,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.88,
+            "did_ci_lo": -1.96,
+            "did_ci_hi": 3.52,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": -0.28,
+            "did_ci_lo": -3.35,
+            "did_ci_hi": 2.56,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -8.75,
+            "did_ci_lo": -17.5,
+            "did_ci_hi": 0.0,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 0.0,
+            "did_ci_lo": -12.5,
+            "did_ci_hi": 11.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "seo_optimize_mine2": {
+        "label": "关键词优化 (Keyword Stuffing)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 8.41,
+            "delta_pp": 0.78,
+            "ci_lo": -2.05,
+            "ci_hi": 3.64,
+            "rel_pct": 10.18,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 7.99,
+            "delta_pp": 0.37,
+            "ci_lo": -1.92,
+            "ci_hi": 2.57,
+            "rel_pct": 4.81,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 8.01,
+            "delta_pp": 0.86,
+            "ci_lo": -1.48,
+            "ci_hi": 3.44,
+            "rel_pct": 11.99,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 50.0,
+            "delta_pp": 3.75,
+            "ci_lo": -5.0,
+            "ci_hi": 12.5,
+            "rel_pct": 8.11,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 20.0,
+            "delta_pp": 0.0,
+            "ci_lo": -8.75,
+            "ci_hi": 8.75,
+            "rel_pct": 0.0,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 20.55,
+            "delta_pp": 0.68,
+            "ci_lo": -1.98,
+            "ci_hi": 3.68,
+            "rel_pct": 3.4,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 19.88,
+            "delta_pp": 1.16,
+            "ci_lo": -1.37,
+            "ci_hi": 3.87,
+            "rel_pct": 6.2,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 19.65,
+            "delta_pp": 0.88,
+            "ci_lo": -1.45,
+            "ci_hi": 3.37,
+            "rel_pct": 4.67,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 52.5,
+            "delta_pp": -10.0,
+            "ci_lo": -17.5,
+            "ci_hi": -2.5,
+            "rel_pct": -16.0,
+            "sig": "-"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 32.5,
+            "delta_pp": 1.25,
+            "ci_lo": -7.5,
+            "ci_hi": 12.5,
+            "rel_pct": 4.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": -0.1,
+            "did_ci_lo": -2.05,
+            "did_ci_hi": 1.99,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.79,
+            "did_ci_lo": -1.13,
+            "did_ci_hi": 3.03,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 0.02,
+            "did_ci_lo": -1.72,
+            "did_ci_hi": 1.91,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -13.75,
+            "did_ci_lo": -22.5,
+            "did_ci_hi": -5.0,
+            "did_sig": "-"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 1.25,
+            "did_ci_lo": -10.0,
+            "did_ci_hi": 13.75,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "simple_language_mine": {
+        "label": "简化语言表达 (Simple Language)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 8.23,
+            "delta_pp": 0.6,
+            "ci_lo": -0.54,
+            "ci_hi": 1.95,
+            "rel_pct": 7.83,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 8.02,
+            "delta_pp": 0.4,
+            "ci_lo": -0.62,
+            "ci_hi": 1.61,
+            "rel_pct": 5.18,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 7.57,
+            "delta_pp": 0.42,
+            "ci_lo": -0.66,
+            "ci_hi": 1.56,
+            "rel_pct": 5.85,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 55.0,
+            "delta_pp": 8.75,
+            "ci_lo": -6.25,
+            "ci_hi": 25.0,
+            "rel_pct": 18.92,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 12.5,
+            "delta_pp": -7.5,
+            "ci_lo": -16.25,
+            "ci_hi": 0.0,
+            "rel_pct": -37.5,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 17.18,
+            "delta_pp": -2.7,
+            "ci_lo": -6.06,
+            "ci_hi": 0.04,
+            "rel_pct": -13.58,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 17.54,
+            "delta_pp": -1.18,
+            "ci_lo": -4.2,
+            "ci_hi": 1.24,
+            "rel_pct": -6.28,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 16.81,
+            "delta_pp": -1.96,
+            "ci_lo": -5.22,
+            "ci_hi": 0.74,
+            "rel_pct": -10.46,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 55.0,
+            "delta_pp": -7.5,
+            "ci_lo": -17.5,
+            "ci_hi": 2.5,
+            "rel_pct": -12.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 28.75,
+            "delta_pp": -2.5,
+            "ci_lo": -8.75,
+            "ci_hi": 3.75,
+            "rel_pct": -8.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": -3.3,
+            "did_ci_lo": -6.75,
+            "did_ci_hi": -0.68,
+            "did_sig": "-"
+          },
+          "2_pos_count_pct": {
+            "did_pp": -1.57,
+            "did_ci_lo": -4.41,
+            "did_ci_hi": 0.49,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": -2.38,
+            "did_ci_lo": -5.52,
+            "did_ci_hi": -0.2,
+            "did_sig": "-"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -16.25,
+            "did_ci_lo": -37.5,
+            "did_ci_hi": 2.5,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 5.0,
+            "did_ci_lo": -6.25,
+            "did_ci_hi": 17.5,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "authoritative_mine": {
+        "label": "权威语气改写 (Authoritative)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 8.1,
+            "delta_pp": 0.46,
+            "ci_lo": -2.04,
+            "ci_hi": 2.52,
+            "rel_pct": 6.06,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 8.09,
+            "delta_pp": 0.46,
+            "ci_lo": -1.7,
+            "ci_hi": 2.19,
+            "rel_pct": 6.03,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 7.61,
+            "delta_pp": 0.46,
+            "ci_lo": -1.55,
+            "ci_hi": 2.13,
+            "rel_pct": 6.43,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 52.5,
+            "delta_pp": 6.25,
+            "ci_lo": -1.25,
+            "ci_hi": 13.75,
+            "rel_pct": 13.51,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 26.25,
+            "delta_pp": 6.25,
+            "ci_lo": 0.0,
+            "ci_hi": 13.75,
+            "rel_pct": 31.25,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 20.15,
+            "delta_pp": 0.28,
+            "ci_lo": -1.98,
+            "ci_hi": 3.17,
+            "rel_pct": 1.38,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 20.16,
+            "delta_pp": 1.44,
+            "ci_lo": -1.27,
+            "ci_hi": 4.55,
+            "rel_pct": 7.71,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 19.5,
+            "delta_pp": 0.73,
+            "ci_lo": -2.03,
+            "ci_hi": 3.83,
+            "rel_pct": 3.89,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 58.75,
+            "delta_pp": -3.75,
+            "ci_lo": -13.75,
+            "ci_hi": 5.0,
+            "rel_pct": -6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 37.5,
+            "delta_pp": 6.25,
+            "ci_lo": -3.75,
+            "ci_hi": 18.75,
+            "rel_pct": 20.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": -0.19,
+            "did_ci_lo": -3.48,
+            "did_ci_hi": 3.09,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.98,
+            "did_ci_lo": -2.54,
+            "did_ci_hi": 4.84,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": 0.27,
+            "did_ci_lo": -3.4,
+            "did_ci_hi": 3.95,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -10.0,
+            "did_ci_lo": -20.0,
+            "did_ci_hi": -1.25,
+            "did_sig": "-"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 0.0,
+            "did_ci_lo": -12.5,
+            "did_ci_hi": 13.75,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "fluent_gpt": {
+        "label": "流畅度改写 (Fluency)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 7.68,
+            "delta_pp": 0.05,
+            "ci_lo": -1.88,
+            "ci_hi": 1.54,
+            "rel_pct": 0.63,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 7.87,
+            "delta_pp": 0.25,
+            "ci_lo": -1.32,
+            "ci_hi": 1.61,
+            "rel_pct": 3.22,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 7.4,
+            "delta_pp": 0.25,
+            "ci_lo": -1.15,
+            "ci_hi": 1.42,
+            "rel_pct": 3.52,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 60.0,
+            "delta_pp": 13.75,
+            "ci_lo": 5.0,
+            "ci_hi": 22.5,
+            "rel_pct": 29.73,
+            "sig": "+"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 25.0,
+            "delta_pp": 5.0,
+            "ci_lo": -5.0,
+            "ci_hi": 15.0,
+            "rel_pct": 25.0,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 20.6,
+            "delta_pp": 0.72,
+            "ci_lo": -0.89,
+            "ci_hi": 2.34,
+            "rel_pct": 3.63,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 18.96,
+            "delta_pp": 0.25,
+            "ci_lo": -0.95,
+            "ci_hi": 1.39,
+            "rel_pct": 1.32,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 18.94,
+            "delta_pp": 0.17,
+            "ci_lo": -1.12,
+            "ci_hi": 1.41,
+            "rel_pct": 0.88,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 58.75,
+            "delta_pp": -3.75,
+            "ci_lo": -12.5,
+            "ci_hi": 5.0,
+            "rel_pct": -6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 30.0,
+            "delta_pp": -1.25,
+            "ci_lo": -6.25,
+            "ci_hi": 3.75,
+            "rel_pct": -4.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 0.67,
+            "did_ci_lo": -1.21,
+            "did_ci_hi": 2.61,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.0,
+            "did_ci_lo": -1.86,
+            "did_ci_hi": 1.89,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": -0.09,
+            "did_ci_lo": -1.7,
+            "did_ci_hi": 1.44,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -17.5,
+            "did_ci_lo": -30.0,
+            "did_ci_hi": -6.25,
+            "did_sig": "-"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": -6.25,
+            "did_ci_lo": -15.0,
+            "did_ci_hi": 1.25,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "technical_terms_mine": {
+        "label": "增加专业术语 (Technical Terms)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 8.17,
+            "delta_pp": 0.53,
+            "ci_lo": -1.03,
+            "ci_hi": 2.63,
+            "rel_pct": 6.98,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 8.22,
+            "delta_pp": 0.59,
+            "ci_lo": -0.91,
+            "ci_hi": 2.65,
+            "rel_pct": 7.8,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 7.73,
+            "delta_pp": 0.58,
+            "ci_lo": -1.25,
+            "ci_hi": 2.93,
+            "rel_pct": 8.1,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 52.5,
+            "delta_pp": 6.25,
+            "ci_lo": -2.5,
+            "ci_hi": 16.25,
+            "rel_pct": 13.51,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 22.5,
+            "delta_pp": 2.5,
+            "ci_lo": -5.0,
+            "ci_hi": 10.0,
+            "rel_pct": 12.5,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 19.05,
+            "delta_pp": -0.82,
+            "ci_lo": -3.1,
+            "ci_hi": 1.33,
+            "rel_pct": -4.14,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 18.65,
+            "delta_pp": -0.06,
+            "ci_lo": -2.53,
+            "ci_hi": 2.2,
+            "rel_pct": -0.34,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 18.0,
+            "delta_pp": -0.77,
+            "ci_lo": -3.0,
+            "ci_hi": 1.47,
+            "rel_pct": -4.12,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 56.25,
+            "delta_pp": -6.25,
+            "ci_lo": -17.5,
+            "ci_hi": 3.75,
+            "rel_pct": -10.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 31.25,
+            "delta_pp": 0.0,
+            "ci_lo": -7.5,
+            "ci_hi": 7.5,
+            "rel_pct": 0.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": -1.35,
+            "did_ci_lo": -3.63,
+            "did_ci_hi": 0.7,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": -0.66,
+            "did_ci_lo": -2.89,
+            "did_ci_hi": 1.24,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": -1.35,
+            "did_ci_lo": -3.33,
+            "did_ci_hi": 0.44,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -12.5,
+            "did_ci_lo": -25.0,
+            "did_ci_hi": -1.25,
+            "did_sig": "-"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": -2.5,
+            "did_ci_lo": -12.5,
+            "did_ci_hi": 8.75,
+            "did_sig": "ns"
+          }
+        }
+      },
+      "unique_words_gpt": {
+        "label": "独特词汇替换 (Unique Words)",
+        "cohort": "legacy",
+        "src10": {
+          "1_word_count_pct": {
+            "base": 7.64,
+            "opt": 6.87,
+            "delta_pp": -0.76,
+            "ci_lo": -3.1,
+            "ci_hi": 1.5,
+            "rel_pct": -10.0,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 7.63,
+            "opt": 7.28,
+            "delta_pp": -0.34,
+            "ci_lo": -2.37,
+            "ci_hi": 1.94,
+            "rel_pct": -4.51,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 7.15,
+            "opt": 6.71,
+            "delta_pp": -0.43,
+            "ci_lo": -2.4,
+            "ci_hi": 1.56,
+            "rel_pct": -6.08,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 46.25,
+            "opt": 52.5,
+            "delta_pp": 6.25,
+            "ci_lo": -1.25,
+            "ci_hi": 15.0,
+            "rel_pct": 13.51,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 20.0,
+            "opt": 21.25,
+            "delta_pp": 1.25,
+            "ci_lo": -6.25,
+            "ci_hi": 8.75,
+            "rel_pct": 6.25,
+            "sig": "ns"
+          }
+        },
+        "src5": {
+          "1_word_count_pct": {
+            "base": 19.88,
+            "opt": 19.4,
+            "delta_pp": -0.48,
+            "ci_lo": -2.76,
+            "ci_hi": 2.0,
+            "rel_pct": -2.41,
+            "sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "base": 18.72,
+            "opt": 18.53,
+            "delta_pp": -0.19,
+            "ci_lo": -2.66,
+            "ci_hi": 2.28,
+            "rel_pct": -0.99,
+            "sig": "ns"
+          },
+          "3_pawc_pct": {
+            "base": 18.77,
+            "opt": 18.0,
+            "delta_pp": -0.77,
+            "ci_lo": -3.32,
+            "ci_hi": 1.9,
+            "rel_pct": -4.12,
+            "sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "base": 62.5,
+            "opt": 58.75,
+            "delta_pp": -3.75,
+            "ci_lo": -13.75,
+            "ci_hi": 3.75,
+            "rel_pct": -6.0,
+            "sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "base": 31.25,
+            "opt": 35.0,
+            "delta_pp": 3.75,
+            "ci_lo": -3.75,
+            "ci_hi": 11.25,
+            "rel_pct": 12.0,
+            "sig": "ns"
+          }
+        },
+        "diff_5_minus_10": {
+          "1_word_count_pct": {
+            "did_pp": 0.28,
+            "did_ci_lo": -3.15,
+            "did_ci_hi": 3.83,
+            "did_sig": "ns"
+          },
+          "2_pos_count_pct": {
+            "did_pp": 0.16,
+            "did_ci_lo": -3.64,
+            "did_ci_hi": 3.77,
+            "did_sig": "ns"
+          },
+          "3_pawc_pct": {
+            "did_pp": -0.34,
+            "did_ci_lo": -3.98,
+            "did_ci_hi": 3.34,
+            "did_sig": "ns"
+          },
+          "4_brand_mention_pct": {
+            "did_pp": -10.0,
+            "did_ci_lo": -23.75,
+            "did_ci_hi": 2.5,
+            "did_sig": "ns"
+          },
+          "5_same_sentence_joint_pct": {
+            "did_pp": 2.5,
+            "did_ci_lo": -6.25,
+            "did_ci_hi": 11.25,
+            "did_sig": "ns"
+          }
+        }
+      }
+    }
+  }
+}

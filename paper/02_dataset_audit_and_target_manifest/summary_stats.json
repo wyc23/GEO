@@ -1,0 +1,28 @@
+{
+  "total_queries": 320,
+  "total_sources": 3200,
+  "default_pair_tiers": {
+    "Tier4_Only_A_Usable": 31,
+    "Tier6_Both_Unusable": 20,
+    "Tier2_Acceptable_Borderline": 141,
+    "Tier1_Gold_Strict": 55,
+    "Tier5_Only_B_Usable": 10,
+    "Tier3_Weak_Partial": 63
+  },
+  "best_available_pair_tiers": {
+    "Tier4_Only_A_Usable": 16,
+    "Tier6_Both_Unusable": 9,
+    "Tier2_Acceptable_Borderline": 144,
+    "Tier1_Gold_Strict": 96,
+    "Tier5_Only_B_Usable": 4,
+    "Tier3_Weak_Partial": 51
+  },
+  "rescued_queries_count": 81,
+  "global_source_category_match_rate": 0.9566,
+  "global_source_product_match_rate": 0.9544,
+  "global_source_relevance_distribution": {
+    "2": 1287,
+    "1": 1732,
+    "0": 181
+  }
+}
